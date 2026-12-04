@@ -208,7 +208,12 @@ class EchonetInstance:
             for value in attributes:
                 if value in self.getGetProperties():
                     opc.append({"EPC": value})
-            self._api._logger(f"Updating instance {self._eojgc}/{self._eojcc}/{self._eojci} with attributes {opc}")
+            # Not every API client (e.g. test doubles) provides a logger.
+            logger = getattr(self._api, "_logger", None)
+            if logger is not None:
+                logger(
+                    f"Updating instance {self._eojgc}/{self._eojcc}/{self._eojci} with attributes {opc}"
+                )
             response = await self._api.echonetMessage(
                 self._host, self._eojgc, self._eojcc, self._eojci, GET, opc
             )
