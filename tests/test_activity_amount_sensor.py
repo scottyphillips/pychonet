@@ -87,8 +87,7 @@ class TestActivityAmountSensor(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(amount, b'\x14')  # 20
 
         amount = await sensor.update(0xE0)
-        expected = 20  # _int() returns integer value
-        self.assertEqual(amount, expected)
+        self.assertEqual(amount, '14')  # Preserve the raw EDT for this vendor GET.
 
 
 if __name__ == '__main__':
