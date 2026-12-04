@@ -1,4 +1,4 @@
-from typing import Any, ByteString
+from typing import Any, ByteString, Union
 from pychonet.lib.const import MANUFACTURERS
 
 # Data States
@@ -129,7 +129,7 @@ def _signed_long(edt, values: dict = {}, non_value: Any = "Invalid setting"):  #
         return data_long
 
 
-def _call_int(data: bytes | list):
+def _call_int(data: Union[bytes, list]):
     if type(data) == list:
         if len(data) == 3:
             return _int(data[0], data[1], data[2])
