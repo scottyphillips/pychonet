@@ -31,18 +31,10 @@ def call_epc_function(
     Returns:
         The result of calling the function
     """
-    if type(epc_function) == list:
-        if list(epc_function) == 3:
-            data = epc_function[0](
-                edt,
-                epc_function[1],
-                epc_function[2],
-            )
-        else:
-            data = epc_function[0](edt, epc_function[1])
-    else:
-        data = epc_function(edt)
-    return data
+    if isinstance(epc_function, list):
+        function, *arguments = epc_function
+        return function(edt, *arguments)
+    return epc_function(edt)
 
 
 """
@@ -418,7 +410,7 @@ class EchonetInstance:
         """
         return self._api._state[self._host]["instances"][self._eojgc][self._eojcc][
             self._eojci
-        ][ENL_SETMAP]
+        ].get(ENL_SETMAP, [])
 
     def getGetProperties(self) -> Any:  # EPC 0x9F
         """Get list of readable properties.
@@ -428,7 +420,7 @@ class EchonetInstance:
         """
         return self._api._state[self._host]["instances"][self._eojgc][self._eojcc][
             self._eojci
-        ][ENL_GETMAP]
+        ].get(ENL_GETMAP, [])
 
     def register_epc_function(
         self, epc: int, func: Any, op_code: Optional[Dict[str, Any]] = None
