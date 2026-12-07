@@ -23,6 +23,7 @@ from .ElectricWaterHeater import ElectricWaterHeater
 from .ElectricWindow import ElectricWindow
 from .FloorHeater import FloorHeater
 from .FuelCell import FuelCell
+from .FrequencyRegulation import FrequencyRegulation
 from .FirstAidSensor import FirstAidSensor
 from .GasMeter import GasMeter
 from .GeneralLighting import GeneralLighting
@@ -137,6 +138,7 @@ def Factory(host, server, eojgc, eojcc, eojci=0x01):
         f"{0x02}-{0xA3}": LightingSystem,
         f"{0x02}-{0xA5}": MultipleInputPCS,
         f"{0x02}-{0xA6}": HybridWaterHeater,
+        f"{0x02}-{0xA7}": FrequencyRegulation,
         f"{0x03}-{0xB2}": ElectricThermos,
         f"{0x03}-{0xB7}": Refrigerator,
         f"{0x03}-{0xB8}": CombinationMicrowaveOven,
