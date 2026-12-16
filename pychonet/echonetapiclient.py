@@ -61,7 +61,11 @@ class ECHONETAPIClient:
             {}
         )  # host -> monotonic timestamp of last received packet
 
-    async def echonetMessageReceived(
+    # noqa rationale: receive-side state machine (TID correlation, OPC
+    # loop, availability flip, callback dispatch, result publication).
+    # The mutation ordering is covered by regression tests but extraction
+    # risks subtle protocol bugs; deferred to a future focused session.
+    async def echonetMessageReceived(  # noqa: C901
         self,
         raw_data: bytes,
         addr: Tuple[str, int],
@@ -285,7 +289,11 @@ class ECHONETAPIClient:
             ]
         return await self.echonetMessage(host, 0x0E, 0xF0, 0x01, GET, opc)
 
-    async def echonetMessage(
+    # noqa rationale: send-side counterpart sharing the same TID /
+    # _message_list / _failure_list / _waiting protocol and its documented
+    # invariants (results belong to sender; timed-out TIDs stay reserved).
+    # Callback-dispatch dedup with echonetMessageReceived deferred with it.
+    async def echonetMessage(  # noqa: C901
         self,
         host: str,
         deojgc: int,

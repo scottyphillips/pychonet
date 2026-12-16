@@ -179,7 +179,13 @@ class EchonetInstance:
 
     """
 
-    async def update(
+    # noqa rationale: the five-branch EPC resolution chain (super
+    # functions / super raw hex / class functions / class raw hex /
+    # missing) is deliberately one flat lookup. Splitting it into a
+    # resolver adds indirection without clarity; 18 is under the repo's
+    # own max-complexity of 25. Every getter in all 66 device classes
+    # flows through here — refactor risk outweighs the gain.
+    async def update(  # noqa: C901
         self,
         attributes: Optional[Union[int, List[int]]] = None,
         no_request: bool = False,
