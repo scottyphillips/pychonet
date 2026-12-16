@@ -50,13 +50,6 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-v"
 
-[tool.flake8]
-max-complexity = 25
-doctests = true
-ignore = ["E501", "W503", "E203", "D202", "W504"]
-noqa-require-code = true
-exclude = [".venv", ".git", ".tox", "docs", "venv", "bin", "lib", "deps", "build"]
-
 [tool.black]
 line-length = 88
 target-version = ["py39", "py310", "py311", "py312"]
