@@ -15,6 +15,7 @@ class ActivityAmountSensor(EchonetInstance):
         0x80: [_int, DICT_30_ON_OFF],  # "Operation status",
         0xB0: [_int, DICT_31_8_LEVELS],  # Device-specific activity threshold
         0xB1: [_int, {0x41: "active", 0x42: "inactive"}],  # Device-specific activity status
+        0xE0: _int,  # Activity amount level 1 (decoded as before)
         0xE1: _int,  # Maximum number of human body IDs
         0xE2: [_int, DICT_31_8_LEVELS],  # Activity amount level 2
     }
@@ -39,11 +40,13 @@ class ActivityAmountSensor(EchonetInstance):
         return await self.setMessage(0xB0, level)
 
     async def getActivityStatus(self):
-        readable = self.getGetProperties()
-        epc = 0xB1 if 0xE2 not in readable and 0xB1 in readable else 0xE2
-        return await self.getMessage(epc)
+        return await self.getMessage(0xB1)
 
     async def getMeasuredActivityAmount(self):
-        readable = self.getGetProperties()
-        epc = 0xE0 if 0xE2 not in readable and 0xE0 in readable else 0xE2
-        return await self.getMessage(epc)
+        return await self.getMessage(0xE0)
+
+    async def getMaximumNumberOfHumanBodyIds(self):
+        return await self.getMessage(0xE1)
+
+    async def getActivityAmountLevel2(self):
+        return await self.getMessage(0xE2)

@@ -76,6 +76,7 @@ class TestDeviceAppendix(unittest.IsolatedAsyncioTestCase):
             0xD8: b"\xff",
             0xD9: b"\x07",
             0xE0: count,
+            0xE4: no_data,
         })
         self.assertIsInstance(meter, DistributedGeneratorElectricEnergyMeter)
 
@@ -91,7 +92,11 @@ class TestDeviceAppendix(unittest.IsolatedAsyncioTestCase):
             0xD8: "other",
             0xD9: "n7",
             0xE0: 12345,
+            0xE4: None,
         })
+        self.assertEqual(await meter.update(0xE4, no_request=True), None)
+        meter._epc_data[0xE4] = count
+        self.assertEqual(await meter.update(0xE4, no_request=True), 12345)
         new_epcs = set(range(0xA0, 0xAC)) | set(range(0xB0, 0xB8)) | {0xD7, 0xD8, 0xD9}
         self.assertTrue(new_epcs <= EPC_CODE[0x02][0x8E].keys())
         self.assertTrue(new_epcs <= meter.EPC_FUNCTIONS.keys())
@@ -223,12 +228,16 @@ class TestExistingDeviceCoverage(unittest.IsolatedAsyncioTestCase):
                 {"EPC": epc, "PDC": 2, "EDT": b"\x03\xe8"},
             ])
 
-    async def test_activity_sensor_reads_standard_activity_level_2(self):
-        sensor, api = device(ActivityAmountSensor, {0xE2: b"\x34"})
-        self.assertEqual(await sensor.getActivityStatus(), b"\x34")
-        self.assertEqual(await sensor.getMeasuredActivityAmount(), b"\x34")
-        self.assertEqual(await sensor.update(0xE2), "level-4")
-        self.assertTrue(all(esv == GET and opc[0]["EPC"] == 0xE2 for esv, opc in api.requests))
+    async def test_activity_sensor_reads_standard_properties(self):
+        sensor, api = device(ActivityAmountSensor, {
+            0xE0: b"\x33", 0xE1: b"\x00\x80", 0xE2: b"\x34",
+        })
+        self.assertEqual(await sensor.getActivityAmountLevel2(), b"\x34")
+        self.assertEqual(await sensor.getMaximumNumberOfHumanBodyIds(), b"\x00\x80")
+        self.assertEqual(await sensor.getMeasuredActivityAmount(), b"\x33")
+        self.assertEqual([opc[0]["EPC"] for esv, opc in api.requests], [0xE2, 0xE1, 0xE0])
+        self.assertTrue(all(esv == GET for esv, _opc in api.requests))
+        self.assertEqual(await sensor.update(), {0xE0: 0x33, 0xE1: 128, 0xE2: "level-4"})
 
 
 if __name__ == "__main__":

@@ -96,7 +96,7 @@ class DistributedGeneratorElectricEnergyMeter(EchonetInstance):
         0xE1: _energy_history,
         0xE2: _int,
         0xE3: _energy_history,
-        0xE4: _int,
+        0xE4: _energy_count,
         0xE5: _energy_history,
         0xE6: _energy_at_fixed_time,
         0xE7: _energy_at_fixed_time,
