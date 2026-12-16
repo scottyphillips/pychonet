@@ -86,3 +86,27 @@ v2.6.18, 1 Sep 2025 --  [HomeAirConditioner] Implemented some of the unimplement
 v2.7.0, 7 Apr 2026 -- Changed to pyproject.toml, added type hints, added callback unregister methods.
 v2.7.1, 16 Jun 2026 -- Added HumiditySensor class (EOJ 0x00-0x12) for dedicated humidity sensor support.
 v2.7.2, 16 Jun 2026 -- Added HumanDetectionSensor class (EOJ 0x00-0x07) for human presence detection devices.
+v2.7.3, 16 Jun 2026 -- Bitmask operation for property map decoding
+v2.7.4, 19 Jun 2026 -- Fix regression in bitmask handling
+v2.7.5 - v2.7.14, 21-24 Jun 2026 -- Reworked DistributionPanelMeter with complete logic based on MRA data
+                     -- echonetapiclient: TID tracking, debug logging, distinction for echonet messages
+                     -- Fixed DistributionPanelMeter properties and reordered property maps
+                     -- (rapid iteration releases during an intensive debugging session)
+v2.8.0, 25 Jun 2026 -- Added CombinationMicrowaveOven class (0x03-0xB8)
+                     -- Added timestamp and last-activity tracking for hosts
+v2.8.1, 27 Jul 2026 -- Fix UDP server behavior
+v2.8.2, 20 Sep 2026 -- Added superclass EPC 0x8F (power-saving operation setting) support (#93)
+                     -- Removed legacy setup files and cleaned up deprecated pyproject.toml options
+                     -- README revised to reflect project maintenance status
+
+Unreleased (December 2026)
+                     -- Fix call_epc_function() dispatch: one-element EPC entries raised IndexError
+                     -- and three-element entries silently dropped their fallback argument
+                     -- Fix ElectricThermos EPC 0xE1 warmer-temperature decode crash
+                     -- Correlate ECHONET responses with pending requests (#97)
+                     -- Added MailingSensor class and registered missing device classes (#94)
+                     -- Improved UDP server robustness (#95)
+                     -- Python 3.9 compatibility fix, CI updates and optional logger guard (#98)
+                     -- Added unit tests for 13 previously untested device classes (suite: 429 -> 538)
+                     -- Migrated flake8 config to .flake8 and ran black across the codebase
+                     -- Documented purpose of vendored pychonet/mraData reference data
