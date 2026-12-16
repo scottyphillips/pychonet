@@ -1,7 +1,5 @@
 # tests/test_open_close_sensor.py
 import unittest
-from unittest.mock import AsyncMock, patch
-from pychonet.EchonetInstance import EchonetInstance
 from pychonet.OpenCloseSensor import OpenCloseSensor
 
 

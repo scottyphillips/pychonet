@@ -1,7 +1,6 @@
 """Test lighting devices with ACTUAL EOJ codes from pychonet."""
 
 import unittest
-from unittest.mock import AsyncMock, patch
 from pychonet import LightingSystem, GeneralLighting, SingleFunctionLighting
 
 

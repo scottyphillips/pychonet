@@ -1,7 +1,7 @@
 """Unit tests for ElectricWaterHeater ECHONET device class."""
 
 import unittest
-from pychonet.EchonetInstance import EchonetInstance, call_epc_function
+from pychonet.EchonetInstance import call_epc_function
 from pychonet.ElectricWaterHeater import ElectricWaterHeater
 from pychonet.lib.epc_functions import EPC_SUPER_FUNCTIONS
 

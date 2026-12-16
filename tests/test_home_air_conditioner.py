@@ -1,7 +1,5 @@
 # tests/test_home_air_conditioner.py
 import unittest
-from unittest.mock import AsyncMock, patch
-from pychonet.EchonetInstance import EchonetInstance
 from pychonet.HomeAirConditioner import HomeAirConditioner
 
 

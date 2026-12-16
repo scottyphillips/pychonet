@@ -42,7 +42,7 @@
 # +--------------------------------------------+-------+----------------------------------------------------+-----------+------+---------+-------+---------+
 
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int, _swap_dict
+from pychonet.lib.epc_functions import _int
 
 # Heating status values
 HEATING_STATUS = {

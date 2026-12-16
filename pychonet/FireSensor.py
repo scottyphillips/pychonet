@@ -21,7 +21,6 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import (
     _int,
-    DICT_41_ON_OFF,
     DICT_31_8_LEVELS,
     DICT_30_ON_OFF,
 )

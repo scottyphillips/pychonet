@@ -1,5 +1,5 @@
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int
+from pychonet.lib.epc_functions import _int
 import struct
 
 

@@ -1,9 +1,6 @@
-import asyncio
 from deprecated import deprecated
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import (
-    DATA_STATE_OFF,
-    DATA_STATE_ON,
     DICT_41_AUTO_8_SPEEDS,
     DICT_41_AUTO_NONAUTO,
     DICT_41_ON_OFF,

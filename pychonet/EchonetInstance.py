@@ -31,7 +31,7 @@ def call_epc_function(
     Returns:
         The result of calling the function
     """
-    if type(epc_function) == list:
+    if isinstance(epc_function, list):
         # Pass every list element after the decoder function as a positional
         # argument so 1-, 2- and 3-element entries are all handled:
         #   [func]             -> func(edt)

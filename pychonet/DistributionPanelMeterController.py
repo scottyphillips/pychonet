@@ -4,7 +4,6 @@ from pychonet.lib.epc_functions import (
     _signed_int,
     _null_padded_optional_string,
     _yyyy_mm_dd,
-    _swap_dict,
 )
 
 # Lookup dictionaries for enum values

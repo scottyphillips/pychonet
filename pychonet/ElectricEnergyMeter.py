@@ -1,5 +1,5 @@
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int
+from pychonet.lib.epc_functions import _int
 
 
 def _0280E2(edt):

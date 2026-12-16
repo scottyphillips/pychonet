@@ -6,7 +6,6 @@ from pychonet.lib.epc_functions import (
     _unsigned_short,
     _signed_long,
     _signed_int,
-    DICT_30_ON_OFF,
     _yyyy_mm_dd,
 )
 

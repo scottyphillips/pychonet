@@ -1,7 +1,5 @@
 # tests/test_rain_sensor.py
 import unittest
-from unittest.mock import AsyncMock, patch
-from pychonet.EchonetInstance import EchonetInstance
 from pychonet.RainSensor import RainSensor
 
 

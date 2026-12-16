@@ -1,7 +1,6 @@
 # tests/test_commercial_showcase.py
 import unittest
 from pychonet.CommercialShowcase import CommercialShowcase
-from pychonet.lib.epc_functions import DICT_LIGHTINGTYPE_40TO43
 
 
 class MockECHONETAPIClient:

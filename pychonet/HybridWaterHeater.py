@@ -1,6 +1,6 @@
 from deprecated import deprecated
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import DICT_41_HEATING_NOT_HEATING, _int, _signed_int
+from pychonet.lib.epc_functions import DICT_41_HEATING_NOT_HEATING, _int
 
 
 # 0xB0 - Automatic water heating setting

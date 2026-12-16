@@ -1,7 +1,7 @@
 from pychonet.echonetapiclient import ECHONETAPIClient  # noqa
 from pychonet.lib.eojx import EOJX_CLASS
 
-from .version import __version__
+from .version import __version__  # noqa: F401 (re-exported public API)
 from .AutomaticEntranceDoor import AutomaticEntranceDoor
 from .BathroomDryer import BathroomDryer
 from .CeilingFan import CeilingFan
