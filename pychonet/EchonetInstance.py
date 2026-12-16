@@ -32,14 +32,12 @@ def call_epc_function(
         The result of calling the function
     """
     if type(epc_function) == list:
-        if list(epc_function) == 3:
-            data = epc_function[0](
-                edt,
-                epc_function[1],
-                epc_function[2],
-            )
-        else:
-            data = epc_function[0](edt, epc_function[1])
+        # Pass every list element after the decoder function as a positional
+        # argument so 1-, 2- and 3-element entries are all handled:
+        #   [func]             -> func(edt)
+        #   [func, values]     -> func(edt, values)
+        #   [func, values, fb] -> func(edt, values, fb)
+        data = epc_function[0](edt, *epc_function[1:])
     else:
         data = epc_function(edt)
     return data
