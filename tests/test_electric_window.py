@@ -1,4 +1,5 @@
 """Unit tests for ElectricWindow ECHONET device class."""
+
 import unittest
 from pychonet.ElectricWindow import ElectricWindow
 
@@ -25,7 +26,9 @@ class MockECHONETAPIClient:
                                 0xC3: b"\x30",  # Sunlight detection (no sunlight detected)
                                 0xE1: b"\x41",  # Degree-of-opening level
                                 0x9F: [0x80, 0xE0, 0xEA, 0xC2, 0xC3, 0xE1],  # GETMAP
-                                0x9E: [0x80],  # SETMAP (only operation status can be set)
+                                0x9E: [
+                                    0x80
+                                ],  # SETMAP (only operation status can be set)
                             }
                         },
                     },

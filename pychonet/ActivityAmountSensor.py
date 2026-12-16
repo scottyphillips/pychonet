@@ -1,5 +1,5 @@
 # ActivityAmountSensor class for Echonet Lite protocol implementation in Python.
-# This class represents an activity amount sensor device that can be monitored using the Echonet Lite protocol. 
+# This class represents an activity amount sensor device that can be monitored using the Echonet Lite protocol.
 # It provides methods to get and set the operation status, activity threshold level, activity status, and measured activity amount.
 
 # Author: Scotty
@@ -9,12 +9,13 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF, DICT_31_8_LEVELS
 
+
 class ActivityAmountSensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # Activity amount sensor class
         0x80: [_int, DICT_30_ON_OFF],  # "Operation status",
         0xB0: [_int, DICT_31_8_LEVELS],  # "Activity threshold level",
-        0xB1: [_int, {0x41: 'active', 0x42: 'inactive'}],  # "Activity status",
+        0xB1: [_int, {0x41: "active", 0x42: "inactive"}],  # "Activity status",
         0xE0: _int,  # "Measured activity amount",
     }
 

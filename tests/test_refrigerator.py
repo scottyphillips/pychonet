@@ -1,4 +1,5 @@
 """Unit tests for Refrigerator ECHONET device class."""
+
 import unittest
 from pychonet.Refrigerator import Refrigerator
 
@@ -21,13 +22,24 @@ class MockECHONETAPIClient:
                                 0xB1: b"\x41",  # Door open warning (No warning)
                                 0xB2: b"\x42",  # Refrigerator compartment door status (Closed)
                                 0xB3: b"\x42",  # Freezer compartment door status (Closed)
-                                0xD1: b"\xC7\xD0",  # Measured refrigerator compartment temp (-20.0°C, signed)
-                                0xD2: b"\xC8\x90",  # Measured freezer compartment temp (-32.0°C, signed)
+                                0xD1: b"\xc7\xd0",  # Measured refrigerator compartment temp (-20.0°C, signed)
+                                0xD2: b"\xc8\x90",  # Measured freezer compartment temp (-32.0°C, signed)
                                 0xA0: b"\x41",  # Quick freeze function setting (Quick stand-by)
                                 0xA4: b"\x30",  # Icemaker setting (Enabled)
                                 0xA5: b"\x41",  # Icemaker operation status (Enabled)
-                                0xD8: b"\xFF\x80",  # Compressor rotation speed (max=255, current=128)
-                                0x9F: [0xB0, 0xB1, 0xB2, 0xB3, 0xD1, 0xD2, 0xA0, 0xA4, 0xA5, 0xD8],
+                                0xD8: b"\xff\x80",  # Compressor rotation speed (max=255, current=128)
+                                0x9F: [
+                                    0xB0,
+                                    0xB1,
+                                    0xB2,
+                                    0xB3,
+                                    0xD1,
+                                    0xD2,
+                                    0xA0,
+                                    0xA4,
+                                    0xA5,
+                                    0xD8,
+                                ],
                                 0x9E: [0xB0, 0xB1, 0xB2, 0xB3, 0xA0, 0xA4],
                             }
                         },
@@ -63,8 +75,8 @@ class TestRefrigerator(unittest.IsolatedAsyncioTestCase):
         fridge = Refrigerator("192.168.1.110", api_connector)
 
         temp = await fridge.getMeasuredRefrigeratorCompartmentTemp()
-        self.assertEqual(temp, b"\xC7\xD0")  # -20.0°C in signed int16 format
-        
+        self.assertEqual(temp, b"\xc7\xd0")  # -20.0°C in signed int16 format
+
     async def test_getIcemakerSetting(self):
         """Test getIcemakerSetting returns correct value."""
         api_connector = MockECHONETAPIClient()

@@ -93,6 +93,6 @@ class HomeSolarPower(EchonetInstance):
 
     async def getOutputPowerRestraintStatus(self):  # EPC 0xD1
         return await self.getMessage(0xD1)
-    
+
     async def getMeasuredInstantPower(self):  # EPC 0xE0
         return await self.getMessage(0xE0)

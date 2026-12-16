@@ -38,8 +38,8 @@ class HumanDetectionSensor(EchonetInstance):
         :param api_connector: Optional API connector for sending messages.
         :param instance: Instance number (0x01–0x7F). 0x00 is all-instance.
         """
-        self._eojgc = 0x00          # Class group code (Sensors)
-        self._eojcc = 0x07          # Class code for human detection sensor
+        self._eojgc = 0x00  # Class group code (Sensors)
+        self._eojcc = 0x07  # Class code for human detection sensor
         EchonetInstance.__init__(
             self, host, self._eojgc, self._eojcc, instance, api_connector
         )

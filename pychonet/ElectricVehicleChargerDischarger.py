@@ -1,12 +1,20 @@
 # pychonet/ElectricVehicleChargerDischarger.py
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _unsigned_long, _unsigned_short, _signed_long, _signed_int, DICT_30_ON_OFF, _yyyy_mm_dd
+from pychonet.lib.epc_functions import (
+    _int,
+    _unsigned_long,
+    _unsigned_short,
+    _signed_long,
+    _signed_int,
+    DICT_30_ON_OFF,
+    _yyyy_mm_dd,
+)
 
 
 class ElectricVehicleChargerDischarger(EchonetInstance):
     EPC_FUNCTIONS = {
         # Electric vehicle charger/discharger class (V2G)
-        # Note: EPC super functions (0x80, 0x83-0x85, 0x88-0x8A, 0x8C, 0x97, 0x9A, 0x9D-0x9F) 
+        # Note: EPC super functions (0x80, 0x83-0x85, 0x88-0x8A, 0x8C, 0x97, 0x9A, 0x9D-0x9F)
         # are handled automatically by EchonetInstance via EPC_SUPER_FUNCTIONS
         # 0x81: None,  # Installation location
         # 0x82: None,  # Standard version information
@@ -15,7 +23,10 @@ class ElectricVehicleChargerDischarger(EchonetInstance):
         # 0x8B: None,  # Business facility code (3 bytes)
         # 0x8D: None,  # Production number (ASCII)
         # 0x8E: None,  # Production date (4 bytes)
-        0x8F: [_int, {0x41: "Power saving Operation", 0x42: "Normal Operation"}],  # Power-saving operation setting
+        0x8F: [
+            _int,
+            {0x41: "Power saving Operation", 0x42: "Normal Operation"},
+        ],  # Power-saving operation setting
         # 0x93: None,  # Remote control setting (raw_16)
         0x98: _yyyy_mm_dd,  # Current date setting (YYYY:MM:DD format)
         0x99: _unsigned_short,  # Power limit setting (W)
@@ -29,37 +40,46 @@ class ElectricVehicleChargerDischarger(EchonetInstance):
         0xC5: _unsigned_long,  # Rated charge capacity (W)
         0xC6: _unsigned_long,  # Rated discharge capacity (W)
         # Vehicle connection and charge/discharge status
-        0xC7: [_int, {
-            0x30: "Not Connected",
-            0x40: "Connected",
-            0x41: "Chargeable",
-            0x42: "Dischargeable",
-            0x43: "Chargeable and Dischargeable"
-        }],  # Vehicle connection and chargeable/dischargeable status
+        0xC7: [
+            _int,
+            {
+                0x30: "Not Connected",
+                0x40: "Connected",
+                0x41: "Chargeable",
+                0x42: "Dischargeable",
+                0x43: "Chargeable and Dischargeable",
+            },
+        ],  # Vehicle connection and chargeable/dischargeable status
         # Charging limits
         0xC8: _unsigned_long,  # Minimum/maximum charging electric energy (W)
         0xC9: _unsigned_long,  # Minimum/maximum discharging electric energy (W)
         0xCA: _unsigned_short,  # Minimum/maximum charging current (0.1A)
         0xCB: _unsigned_short,  # Minimum/maximum discharging current (0.1A)
         # Charger/Discharger type
-        0xCC: [_int, {
-            0x11: "AC_CPLT",
-            0x12: "AC_HLC_Charge",
-            0x13: "AC_HLC_ChargeDischarge",
-            0x21: "DC_AA_Charge",
-            0x22: "DC_AA_ChargeDischarge",
-            0x23: "DC_AA_Discharge",
-            0x31: "DC_BB_Charge",
-            0x32: "DC_BB_ChargeDischarge",
-            0x33: "DC_BB_Discharge",
-            0x41: "DC_EE_Charge",
-            0x42: "DC_EE_ChargeDischarge",
-            0x43: "DC_EE_Discharge",
-            0x51: "DC_FF_Charge",
-            0x52: "DC_FF_ChargeDischarge",
-            0x53: "DC_FF_Discharge"
-        }],  # Charger/Discharger type
-        0xCD: [_int, {0x10: "Connection confirmation"}],  # Vehicle connection confirmation (set only)
+        0xCC: [
+            _int,
+            {
+                0x11: "AC_CPLT",
+                0x12: "AC_HLC_Charge",
+                0x13: "AC_HLC_ChargeDischarge",
+                0x21: "DC_AA_Charge",
+                0x22: "DC_AA_ChargeDischarge",
+                0x23: "DC_AA_Discharge",
+                0x31: "DC_BB_Charge",
+                0x32: "DC_BB_ChargeDischarge",
+                0x33: "DC_BB_Discharge",
+                0x41: "DC_EE_Charge",
+                0x42: "DC_EE_ChargeDischarge",
+                0x43: "DC_EE_Discharge",
+                0x51: "DC_FF_Charge",
+                0x52: "DC_FF_ChargeDischarge",
+                0x53: "DC_FF_Discharge",
+            },
+        ],  # Charger/Discharger type
+        0xCD: [
+            _int,
+            {0x10: "Connection confirmation"},
+        ],  # Vehicle connection confirmation (set only)
         # Battery capacity properties
         0xCE: _unsigned_long,  # Chargeable capacity of vehicle mounted battery (Wh)
         0xCF: _unsigned_long,  # Remaining chargeable capacity of vehicle mounted battery (Wh)
@@ -72,55 +92,82 @@ class ElectricVehicleChargerDischarger(EchonetInstance):
         0xD5: _signed_int,  # Measured instantaneous charging/discharging voltage (±V)
         # Discharge cumulative energy
         0xD6: _unsigned_long,  # Measured cumulative amount of discharging electric energy (0.001kWh)
-        0xD7: [_int, {0x0: "Reset"}],  # Cumulative amount of discharging electric energy reset setting (set only)
+        0xD7: [
+            _int,
+            {0x0: "Reset"},
+        ],  # Cumulative amount of discharging electric energy reset setting (set only)
         0xD8: _unsigned_long,  # Measured cumulative amount of charging electric energy (0.001kWh)
-        0xD9: [_int, {0x0: "Reset"}],  # Cumulative amount of charging electric energy reset setting (set only)
+        0xD9: [
+            _int,
+            {0x0: "Reset"},
+        ],  # Cumulative amount of charging electric energy reset setting (set only)
         # Operation mode
-        0xDA: [_int, {
-            0x40: "Other",
-            0x41: "Rapid charge",
-            0x42: "Charge",
-            0x43: "Discharge",
-            0x44: "Standby",
-            0x45: "Test"
-        }],  # Operation mode setting
-        0xDB: [_int, {
-            0x0: "Grid connection (reverse flow acceptable)",
-            0x1: "Independent operation",
-            0x2: "Grid connection (reverse flow not acceptable)"
-        }],  # System interconnected type
-        0xDC: [_int, {
-            0x0: "Others",
-            0x1: "Maximum charging electric power charging",
-            0x2: "Surplus electric power charging",
-            0x3: "Designated electric power charging",
-            0x4: "Designated electric current charging",
-            0x5: "Designated purchasing electric power charging"
-        }],  # Charging method
-        0xDD: [_int, {
-            0x0: "Others",
-            0x1: "Maximum discharging electric power discharging",
-            0x2: "Load-following discharging",
-            0x3: "Designated electric power discharging",
-            0x4: "Designated electric current discharging",
-            0x5: "Designated purchasing electric power discharging"
-        }],  # Discharging method
+        0xDA: [
+            _int,
+            {
+                0x40: "Other",
+                0x41: "Rapid charge",
+                0x42: "Charge",
+                0x43: "Discharge",
+                0x44: "Standby",
+                0x45: "Test",
+            },
+        ],  # Operation mode setting
+        0xDB: [
+            _int,
+            {
+                0x0: "Grid connection (reverse flow acceptable)",
+                0x1: "Independent operation",
+                0x2: "Grid connection (reverse flow not acceptable)",
+            },
+        ],  # System interconnected type
+        0xDC: [
+            _int,
+            {
+                0x0: "Others",
+                0x1: "Maximum charging electric power charging",
+                0x2: "Surplus electric power charging",
+                0x3: "Designated electric power charging",
+                0x4: "Designated electric current charging",
+                0x5: "Designated purchasing electric power charging",
+            },
+        ],  # Charging method
+        0xDD: [
+            _int,
+            {
+                0x0: "Others",
+                0x1: "Maximum discharging electric power discharging",
+                0x2: "Load-following discharging",
+                0x3: "Designated electric power discharging",
+                0x4: "Designated electric current discharging",
+                0x5: "Designated purchasing electric power discharging",
+            },
+        ],  # Discharging method
         0xDE: _unsigned_long,  # Purchasing electric power setting (W)
-        0xDF: [_int, {0x41: "Permitted", 0x42: "Prohibited"}],  # Re-interconnection permission setting
+        0xDF: [
+            _int,
+            {0x41: "Permitted", 0x42: "Prohibited"},
+        ],  # Re-interconnection permission setting
         0xE0: _signed_long,  # Charging/Discharging electric power setting (±W)
-        0xE1: [_int, {
-            0x40: "Other",
-            0x42: "Charge",
-            0x43: "Discharge",
-            0x44: "Standby",
-            0x47: "Idle",
-            0x48: "Preparation"
-        }],  # Actual operation mode
+        0xE1: [
+            _int,
+            {
+                0x40: "Other",
+                0x42: "Charge",
+                0x43: "Discharge",
+                0x44: "Standby",
+                0x47: "Idle",
+                0x48: "Preparation",
+            },
+        ],  # Actual operation mode
         # Remaining stored electricity
         0xE2: _unsigned_long,  # Remaining stored electricity of vehicle mounted battery1 (Wh)
         0xE3: _unsigned_short,  # Remaining stored electricity of vehicle mounted battery2 (0.1Ah)
         0xE4: _int,  # Remaining stored electricity of vehicle mounted battery3 (%)
-        0xE5: [_int, {0x41: "Occurrence status found", 0x42: "Occurrence status not found"}],  # Maintenance status
+        0xE5: [
+            _int,
+            {0x41: "Occurrence status found", 0x42: "Occurrence status not found"},
+        ],  # Maintenance status
         0xE6: _int,  # Vehicle ID
         0xE7: _unsigned_long,  # Charging amount setting 1 (Wh)
         0xE9: _unsigned_short,  # Charging amount setting 2 (0.1Ah)

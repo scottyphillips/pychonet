@@ -26,8 +26,11 @@ class EmergencyButton(EchonetInstance):
     EPC_FUNCTIONS = {
         # Emergency button class
         0x80: [_int, DICT_30_ON_OFF],  # "Operation status",
-        0xB1: [_int, {0x41: 'Found', 0x42: 'Not Found'}],  # "Emergency occurrence status",
-        0xBF: [_int, {0x00: 'Reset'}],  # "Emergency occurrence status resetting",
+        0xB1: [
+            _int,
+            {0x41: "Found", 0x42: "Not Found"},
+        ],  # "Emergency occurrence status",
+        0xBF: [_int, {0x00: "Reset"}],  # "Emergency occurrence status resetting",
     }
 
     def __init__(self, host, api_connector=None, instance=0x1):

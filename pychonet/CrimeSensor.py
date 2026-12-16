@@ -21,13 +21,20 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_41_ON_OFF, DICT_31_8_LEVELS
 
+
 class CrimeSensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # Crime prevention sensor class
-        0x80: [_int, {0x30: 'ON', 0x31: 'OFF'}],  # "Operation status",
+        0x80: [_int, {0x30: "ON", 0x31: "OFF"}],  # "Operation status",
         0xB0: [_int, DICT_31_8_LEVELS],  # "Detection threshold level",
-        0xB1: [_int, {0x41: 'Invasion occurrence status found', 0x42: 'Invasion occurrence status not found'}],  # "Invasion occurrence status",
-        0xBF: [_int, {0x00: 'Reset'}],  # "Invasion occurrence status resetting",
+        0xB1: [
+            _int,
+            {
+                0x41: "Invasion occurrence status found",
+                0x42: "Invasion occurrence status not found",
+            },
+        ],  # "Invasion occurrence status",
+        0xBF: [_int, {0x00: "Reset"}],  # "Invasion occurrence status resetting",
     }
 
     def __init__(self, host, api_connector=None, instance=0x1):
@@ -54,4 +61,3 @@ class CrimeSensor(EchonetInstance):
 
     async def resetInvasionOccurrenceStatus(self):
         return await self.setMessage(0xBF, 0x00)  # Reset command
-

@@ -1,4 +1,3 @@
-
 from pychonet.echonetapiclient import ECHONETAPIClient  # noqa
 from pychonet.lib.eojx import EOJX_CLASS
 
@@ -40,7 +39,9 @@ from .StorageBattery import StorageBattery
 from .HumiditySensor import HumiditySensor
 from .TemperatureSensor import TemperatureSensor
 from .WaterFlowMeter import WaterFlowMeter
-from .DistributedGeneratorElectricEnergyMeter import DistributedGeneratorElectricEnergyMeter
+from .DistributedGeneratorElectricEnergyMeter import (
+    DistributedGeneratorElectricEnergyMeter,
+)
 from .Electricthermos import ElectricThermos
 from .CrimeSensor import CrimeSensor
 from .EmergencyButton import EmergencyButton

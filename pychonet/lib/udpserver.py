@@ -116,7 +116,9 @@ class UDPServer:
             self._tasks.append(task)
             # Clean up the reference once the task completes, to avoid
             # unbounded growth of self._tasks over the server's lifetime.
-            task.add_done_callback(lambda t: self._tasks.remove(t) if t in self._tasks else None)
+            task.add_done_callback(
+                lambda t: self._tasks.remove(t) if t in self._tasks else None
+            )
 
     def _sock_recv(self, fut=None, registered=False):
         fd = self._sock.fileno()

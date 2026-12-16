@@ -6,7 +6,6 @@ from pychonet.lib.epc_functions import (
     _hh_mm,
 )
 
-
 # 0xB0 - Automatic water heating setting
 # 0xB1 - Automatic water temperature control setting
 # 0xB2 - Water heating status

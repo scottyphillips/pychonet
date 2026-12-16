@@ -1,4 +1,5 @@
 """Unit tests for ElectricHeater ECHONET device class."""
+
 import unittest
 from pychonet.ElectricHeater import ElectricHeater
 
@@ -8,8 +9,8 @@ class MockECHONETAPIClient:
 
     Uses EOJX codes: group=0x01, class=0x42 (Electric heater)
     EPCs cover operation status, temperature settings, and airflow control
-    
-    Note: Properties return raw bytes from getMessage(). Only update() with 
+
+    Note: Properties return raw bytes from getMessage(). Only update() with
     EPC_FUNCTIONS applies decoding to return formatted values.
     """
 
@@ -24,7 +25,7 @@ class MockECHONETAPIClient:
                                 0xB1: b"\x41",  # Automatic temperature control setting: auto
                                 0xB3: b"\x20",  # Temperature setting: 32°C
                                 0xBB: b"\x25",  # Measured room temperature: 37°C
-                                0xBC: b"\x1E",  # Remotely set temperature: 30°C
+                                0xBC: b"\x1e",  # Remotely set temperature: 30°C
                                 0xA0: b"\x41",  # Air flow rate setting: auto
                                 0x9F: [0x80, 0xB1, 0xB3, 0xBB, 0xBC, 0xA0],  # GETMAP
                                 0x9E: [0x80, 0xB1, 0xB3, 0xA0],  # SETMAP
@@ -46,8 +47,8 @@ class TestElectricHeater(unittest.IsolatedAsyncioTestCase):
     """Test cases for ElectricHeater device class.
 
     Uses EOJX codes: group=0x01, class=0x42 (Electric heater)
-    
-    Note: Properties return raw bytes from getMessage(). Only update() with 
+
+    Note: Properties return raw bytes from getMessage(). Only update() with
     EPC_FUNCTIONS applies decoding to return formatted values.
     """
 
@@ -129,7 +130,7 @@ class TestElectricHeater(unittest.IsolatedAsyncioTestCase):
         heater = ElectricHeater("192.168.1.65", api_connector)
 
         temp = await heater.getRemotelySetTemperature()
-        self.assertEqual(temp, b"\x1E")  # raw bytes (30°C when decoded)
+        self.assertEqual(temp, b"\x1e")  # raw bytes (30°C when decoded)
 
 
 if __name__ == "__main__":

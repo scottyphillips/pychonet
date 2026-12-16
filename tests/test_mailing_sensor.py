@@ -58,15 +58,17 @@ class TestMailingSensor(unittest.IsolatedAsyncioTestCase):
             with self.subTest(epc=epc):
                 self.assertTrue(await setter(value))
                 self.server.echonetMessage.assert_awaited_with(
-                    "device", 0x00, 0x0F, 0x02, SETC,
+                    "device",
+                    0x00,
+                    0x0F,
+                    0x02,
+                    SETC,
                     [{"EPC": epc, "PDC": 1, "EDT": value}],
                 )
 
     async def test_cached_notification(self):
         self.properties[0xB1] = b"\x41"
-        self.assertEqual(
-            await self.sensor.update(0xB1, no_request=True), "found"
-        )
+        self.assertEqual(await self.sensor.update(0xB1, no_request=True), "found")
         self.server.echonetMessage.assert_not_awaited()
 
     async def test_failed_requests(self):

@@ -1,5 +1,5 @@
 # CurrentSensor class for Echonet Lite protocol implementation in Python.
-# This class represents a current sensor device that can be monitored using the Echonet Lite protocol. 
+# This class represents a current sensor device that can be monitored using the Echonet Lite protocol.
 # It provides methods to get the operation status, measured current value, and rated voltage value.
 # Note: Current sensor devices are read-only - no set methods available.
 
@@ -8,6 +8,7 @@
 
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF
+
 
 class CurrentSensor(EchonetInstance):
     EPC_FUNCTIONS = {

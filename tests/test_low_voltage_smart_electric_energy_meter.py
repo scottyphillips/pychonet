@@ -1,6 +1,8 @@
 # tests/test_low_voltage_smart_electric_energy_meter.py
 import unittest
-from pychonet.LowVoltageSmartElectricEnergyMeter import LowVoltageSmartElectricEnergyMeter
+from pychonet.LowVoltageSmartElectricEnergyMeter import (
+    LowVoltageSmartElectricEnergyMeter,
+)
 
 
 class MockECHONETAPIClient:
@@ -16,13 +18,13 @@ class MockECHONETAPIClient:
                     0x02: {
                         0x88: {
                             0x01: {
-                                0xD3: b'\x01',  # Coefficient
-                                0xD7: b'\x02',  # Number of effective digits
-                                0xE0: b'\x50',  # 2 bytes = 0x0050 = 80
-                                0xE1: b'\x03',  # Unit: 0.001
-                                0xE3: b'\x28',  # 2 bytes = 0x0028 = 40
-                                0xE7: b'\x50',  # 2 bytes = 0x0050 = 80
-                                0xE8: b'\x03\xe0',  # R phase: 0x03e0/10=99.2, T phase: 0/10=0.0
+                                0xD3: b"\x01",  # Coefficient
+                                0xD7: b"\x02",  # Number of effective digits
+                                0xE0: b"\x50",  # 2 bytes = 0x0050 = 80
+                                0xE1: b"\x03",  # Unit: 0.001
+                                0xE3: b"\x28",  # 2 bytes = 0x0028 = 40
+                                0xE7: b"\x50",  # 2 bytes = 0x0050 = 80
+                                0xE8: b"\x03\xe0",  # R phase: 0x03e0/10=99.2, T phase: 0/10=0.0
                                 0x9F: list(range(0xD3, 0xE8, 0x01)),
                                 0x9E: [0xD3, 0xD7, 0xE0, 0xE1, 0xE3, 0xE7, 0xE8],
                             }
@@ -42,7 +44,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         coef = await meter.getMessage(0xD3)
-        self.assertEqual(coef, b'\x01')
+        self.assertEqual(coef, b"\x01")
         coef = await meter.update(0xD3)
         self.assertEqual(coef, 1)
 
@@ -51,7 +53,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         digits = await meter.getMessage(0xD7)
-        self.assertEqual(digits, b'\x02')
+        self.assertEqual(digits, b"\x02")
         digits = await meter.update(0xD7)
         self.assertEqual(digits, 2)
 
@@ -60,7 +62,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         energy = await meter.getMessage(0xE0)
-        self.assertEqual(energy, b'\x50')
+        self.assertEqual(energy, b"\x50")
 
         energy = await meter.update(0xE0)
         self.assertEqual(energy, 80)
@@ -70,7 +72,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         unit = await meter.getMessage(0xE1)
-        self.assertEqual(unit, b'\x03')
+        self.assertEqual(unit, b"\x03")
 
         unit = await meter.update(0xE1)
         expected = 0.001
@@ -81,7 +83,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         energy = await meter.getMessage(0xE3)
-        self.assertEqual(energy, b'\x28')
+        self.assertEqual(energy, b"\x28")
 
         energy = await meter.update(0xE3)
         self.assertEqual(energy, 40)
@@ -91,7 +93,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         energy = await meter.getMessage(0xE7)
-        self.assertEqual(energy, b'\x50')
+        self.assertEqual(energy, b"\x50")
 
         energy = await meter.update(0xE7)
         self.assertEqual(energy, 80)
@@ -101,7 +103,7 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = LowVoltageSmartElectricEnergyMeter("192.168.1.230", api_connector)
 
         current = await meter.getMessage(0xE8)
-        self.assertEqual(current, b'\x03\xe0')
+        self.assertEqual(current, b"\x03\xe0")
 
         current = await meter.update(0xE8)
         # R phase: 0x03e0 / 10 = 99.2, T phase: 0 / 10 = 0.0
@@ -109,5 +111,5 @@ class TestLowVoltageSmartElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(current, expected)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

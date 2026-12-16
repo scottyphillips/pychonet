@@ -7,8 +7,7 @@ from pprint import pprint
 from pychonet.lib.udpserver import UDPServer
 
 from pychonet import ECHONETAPIClient as api
-from pychonet.lib.const import (ENL_GETMAP, ENL_MANUFACTURER, ENL_SETMAP,
-                                ENL_UID)
+from pychonet.lib.const import ENL_GETMAP, ENL_MANUFACTURER, ENL_SETMAP, ENL_UID
 from pychonet.lib.eojx import EOJX_CLASS, EOJX_GROUP
 from pychonet.lib.epc import EPC_CODE, EPC_SUPER
 

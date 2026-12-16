@@ -1,4 +1,5 @@
 """Unit tests for ECHONET device discovery functionality."""
+
 import unittest
 
 

@@ -1,4 +1,5 @@
 """Unit tests for FloorHeater ECHONET device class."""
+
 import unittest
 from pychonet.FloorHeater import FloorHeater
 
@@ -19,21 +20,38 @@ class MockECHONETAPIClient:
                             0x01: {  # Instance code
                                 0xE0: b"\x41",  # Temperature setting 1
                                 0xE1: b"\x42",  # Temperature setting 2
-                                0xD1: b"\xFF",  # Maximum settable level
-                                0xE2: b"\xFF\x38",  # Measured room temp (-20.0°C as int16 * 0.1)
-                                0xE3: b"\xFF\x60",  # Measured floor temp (-16.0°C as int16 * 0.1)
+                                0xD1: b"\xff",  # Maximum settable level
+                                0xE2: b"\xff\x38",  # Measured room temp (-20.0°C as int16 * 0.1)
+                                0xE3: b"\xff\x60",  # Measured floor temp (-16.0°C as int16 * 0.1)
                                 0xE5: b"\x41",  # Special operation setting (Normal)
                                 0xE6: b"\x41",  # Daily timer setting (Timer 1)
                                 0x90: b"\x30",  # ON timer reservation (ON)
                                 0x91: b"\x08\x30",  # Time set by ON timer (08:30)
                                 0x92: b"\x00\x02",  # Relative ON timer setting
                                 0x94: b"\x30",  # OFF timer reservation (ON)
-                                0x95: b"\x1E\x00",  # Time set by OFF timer
-                                0x84: b"\xFF\xF2",  # Instantaneous power (-14W, signed int16)
-                                0x85: b"\x00\x00\x00\x0A",  # Cumulative energy (10kWh)
-                                0xE9: b"\x00\x00\x0C\x35",  # Rated power consumption (3125W)
+                                0x95: b"\x1e\x00",  # Time set by OFF timer
+                                0x84: b"\xff\xf2",  # Instantaneous power (-14W, signed int16)
+                                0x85: b"\x00\x00\x00\x0a",  # Cumulative energy (10kWh)
+                                0xE9: b"\x00\x00\x0c\x35",  # Rated power consumption (3125W)
                                 0xEA: b"\x41",  # Power consumption measurement method
-                                0x9F: [0xE0, 0xE1, 0xD1, 0xE2, 0xE3, 0xE5, 0xE6, 0x90, 0x91, 0x92, 0x94, 0x95, 0x84, 0x85, 0xE9, 0xEA],
+                                0x9F: [
+                                    0xE0,
+                                    0xE1,
+                                    0xD1,
+                                    0xE2,
+                                    0xE3,
+                                    0xE5,
+                                    0xE6,
+                                    0x90,
+                                    0x91,
+                                    0x92,
+                                    0x94,
+                                    0x95,
+                                    0x84,
+                                    0x85,
+                                    0xE9,
+                                    0xEA,
+                                ],
                                 0x9E: [0xE0, 0xE1, 0xE5, 0xE6, 0x90, 0x92, 0x94, 0x95],
                             }
                         },

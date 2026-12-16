@@ -5,7 +5,7 @@ from pychonet.lib.epc_functions import _int
 class CO2Sensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # CO2 sensor class
-        0x80: [_int, {0x30: 'ON', 0x31: 'OFF'}],  # "Operation status",
+        0x80: [_int, {0x30: "ON", 0x31: "OFF"}],  # "Operation status",
         0xE0: _int,  # "Measured value of CO2 concentration (ppm)",
     }
 

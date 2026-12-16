@@ -13,7 +13,7 @@ class MockECHONETAPIClient:
                     0x02: {  # EoJGC (Class Group Code) for Electric Lock
                         0x6F: {  # EoJCC (Class Code) for Electric Lock
                             0x01: {  # Instance code
-                                0xE1: b'\x43',  # Lock one status: 0x43 = 'unlocked'
+                                0xE1: b"\x43",  # Lock one status: 0x43 = 'unlocked'
                             }
                         }
                     }
@@ -35,8 +35,8 @@ class TestElectricLock(unittest.IsolatedAsyncioTestCase):
     async def test_get_lock_one_status_returns_bytes(self):
         """Test getLockOneStatus returns raw bytes."""
         status = await self.lock.getLockOneStatus()
-        self.assertEqual(status, b'\x43')  # 'unlocked'
+        self.assertEqual(status, b"\x43")  # 'unlocked'
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     asyncio.run(unittest.main())

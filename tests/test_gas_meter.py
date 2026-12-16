@@ -1,4 +1,5 @@
 """Unit tests for GasMeter ECHONET device class."""
+
 import unittest
 from pychonet.GasMeter import GasMeter
 
@@ -17,7 +18,7 @@ class MockECHONETAPIClient:
                     0x02: {  # EoJGC (Class Group Code) for Gas Meter
                         0x82: {  # EoJCC (Class Code) for Gas Meter
                             0x01: {  # Instance code
-                                0xE0: b"\x00\x00\x01\x2A",  # Cumulative amount of gas consumption (300 liters)
+                                0xE0: b"\x00\x00\x01\x2a",  # Cumulative amount of gas consumption (300 liters)
                                 0xE2: b"\x00\x00\x00\x64",  # Measurement log (100 units)
                                 0x9F: [0xE0, 0xE2],  # GETMAP
                                 0x9E: [],  # SETMAP (read-only device)

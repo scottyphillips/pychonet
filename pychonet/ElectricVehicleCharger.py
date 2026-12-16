@@ -1,6 +1,12 @@
 # pychonet/ElectricVehicleCharger.py
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _unsigned_long, _unsigned_short, _signed_long, DICT_30_ON_OFF
+from pychonet.lib.epc_functions import (
+    _int,
+    _unsigned_long,
+    _unsigned_short,
+    _signed_long,
+    DICT_30_ON_OFF,
+)
 
 
 class ElectricVehicleCharger(EchonetInstance):
@@ -8,20 +14,55 @@ class ElectricVehicleCharger(EchonetInstance):
         # Electric vehicle charger class
         0x80: [_int, DICT_30_ON_OFF],  # Operation status
         0xC5: [_unsigned_long],  # Rated charge capacity
-        0xC7: [_int, {0x30: "Vehicle not connected", 0x40: "Connected to vehicle, Not chargeable", 0x41: "Connected to vehicle, Chargeable", 0x44: "Connected to vehicle, chargeable status unknown", 0xFF: "Undetermined"}],  # Vehicle connection and chargeable status
+        0xC7: [
+            _int,
+            {
+                0x30: "Vehicle not connected",
+                0x40: "Connected to vehicle, Not chargeable",
+                0x41: "Connected to vehicle, Chargeable",
+                0x44: "Connected to vehicle, chargeable status unknown",
+                0xFF: "Undetermined",
+            },
+        ],  # Vehicle connection and chargeable status
         0xC8: [_unsigned_long],  # Minimum/maximum charging electric power
         0xCA: [_unsigned_short],  # Minimum/maximum charging current
-        0xCC: [_int, {0x10: "AC_No_Communication", 0x11: "AC_CPLT", 0x12: "AC_HLC (charging only)", 0x21: "DC_type AA (charging only)", 0x31: "DC_type BB (charging only)", 0x41: "DC_type EE (charging only)", 0x51: "DC_type FF (charging only)"}],  # Charger type
-        0xCD: [_int, {0x10: "Connection confirmation"}],  # Vehicle connection confirmation
+        0xCC: [
+            _int,
+            {
+                0x10: "AC_No_Communication",
+                0x11: "AC_CPLT",
+                0x12: "AC_HLC (charging only)",
+                0x21: "DC_type AA (charging only)",
+                0x31: "DC_type BB (charging only)",
+                0x41: "DC_type EE (charging only)",
+                0x51: "DC_type FF (charging only)",
+            },
+        ],  # Charger type
+        0xCD: [
+            _int,
+            {0x10: "Connection confirmation"},
+        ],  # Vehicle connection confirmation
         0xCE: [_unsigned_long],  # Chargeable capacity of vehicle mounted battery
-        0xCF: [_unsigned_long],  # Remaining chargeable capacity of vehicle mounted battery
+        0xCF: [
+            _unsigned_long
+        ],  # Remaining chargeable capacity of vehicle mounted battery
         0xD0: [_unsigned_long],  # Used capacity of vehicle-mounted battery
         0xD2: [_unsigned_short],  # Rated voltage
         0xD3: [_signed_long],  # Measured instantaneous charging electric power
-        0xD8: [_unsigned_long],  # Measured cumulative amount of charging electric energy
-        0xD9: [_int, {0x00: "Reset"}],  # Cumulative amount of charging electric energy reset setting
-        0xDA: [_int, {0x40: "Other", 0x42: "Charging", 0x44: "Standby", 0x47: "Idle"}],  # Operating mode setting
-        0xE2: [_unsigned_long],  # Remaining stored electricity of vehicle-mounted battery
+        0xD8: [
+            _unsigned_long
+        ],  # Measured cumulative amount of charging electric energy
+        0xD9: [
+            _int,
+            {0x00: "Reset"},
+        ],  # Cumulative amount of charging electric energy reset setting
+        0xDA: [
+            _int,
+            {0x40: "Other", 0x42: "Charging", 0x44: "Standby", 0x47: "Idle"},
+        ],  # Operating mode setting
+        0xE2: [
+            _unsigned_long
+        ],  # Remaining stored electricity of vehicle-mounted battery
         0xE4: [_int],  # Remaining stored electricity of vehicle-mounted battery
         0xE6: [_int],  # Vehicle ID
         0xE7: [_unsigned_long],  # Charging amount setting

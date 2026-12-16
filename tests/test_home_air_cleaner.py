@@ -1,4 +1,5 @@
 """Unit tests for HomeAirCleaner ECHONET device class."""
+
 import unittest
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.HomeAirCleaner import HomeAirCleaner

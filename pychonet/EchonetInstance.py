@@ -23,11 +23,11 @@ def call_epc_function(
     edt: Any,
 ) -> Any:
     """Call an EPC function with the given EDT data.
-    
+
     Args:
         epc_function: The EPC function to call (can be a function or list)
         edt: The EDT data to pass to the function
-        
+
     Returns:
         The result of calling the function
     """
@@ -447,14 +447,17 @@ class EchonetInstance:
                      Stored as instance attribute for retrieval by callers.
         """
         # Override at instance level to avoid polluting the class definition
-        if not hasattr(self, '_instance_epc_functions'):
+        if not hasattr(self, "_instance_epc_functions"):
             self._instance_epc_functions: Dict[int, Any] = {}
         self._instance_epc_functions[epc] = func
         # Merge into EPC_FUNCTIONS — instance dict shadows class dict
-        self.EPC_FUNCTIONS = {**self.__class__.EPC_FUNCTIONS, **self._instance_epc_functions}
+        self.EPC_FUNCTIONS = {
+            **self.__class__.EPC_FUNCTIONS,
+            **self._instance_epc_functions,
+        }
 
         if op_code is not None:
-            if not hasattr(self, '_instance_op_codes'):
+            if not hasattr(self, "_instance_op_codes"):
                 self._instance_op_codes: Dict[int, Any] = {}
             self._instance_op_codes[epc] = op_code
 

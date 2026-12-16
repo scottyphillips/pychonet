@@ -27,13 +27,13 @@ logger = logging.getLogger(__name__)
 
 def decodeEchonetMsg(byte: bytes) -> Dict[str, Any]:
     """Decode an ECHONET message from raw bytes.
-    
+
     Args:
         byte: Raw bytes containing the ECHONET message
-        
+
     Returns:
         Dictionary containing parsed ECHONET message fields
-        
+
     Raises:
         DecodeEchonetMsgError: If the message cannot be decoded
     """
@@ -79,20 +79,22 @@ def decodeEchonetMsg(byte: bytes) -> Dict[str, Any]:
 
     except ValueError as error:
         logger.error("Failed to decode Echonet message: %s", error)
-        raise DecodeEchonetMsgError(f"Failed to decode Echonet message: {error}") from error
+        raise DecodeEchonetMsgError(
+            f"Failed to decode Echonet message: {error}"
+        ) from error
     return data
 
 
 def buildEchonetMsg(data: Dict[str, Any]) -> bytearray:
     """Build an ECHONET message from a dictionary.
-    
+
     Args:
-        data: Dictionary containing message components (TID, DEOJGC, DEOJCC, 
+        data: Dictionary containing message components (TID, DEOJGC, DEOJCC,
               DEOJCI, ESV, OPC)
-              
+
     Returns:
         bytearray containing the constructed ECHONET message
-        
+
     Raises:
         TIDError: If Transaction ID exceeds maximum value
         ValueError: If DEOJGC, DEOJCC, ESV, or other values are invalid
@@ -103,7 +105,9 @@ def buildEchonetMsg(data: Dict[str, Any]) -> bytearray:
     if "TID" not in data:
         data["TID"] = 0x0001
     elif data["TID"] > MAX_TID_VALUE:
-        raise TIDError(f"Transaction ID {data['TID']} exceeds maximum value of {MAX_TID_VALUE:#x}")
+        raise TIDError(
+            f"Transaction ID {data['TID']} exceeds maximum value of {MAX_TID_VALUE:#x}"
+        )
     message = (message << 16) + data["TID"]
 
     # append default SEOJ
@@ -121,7 +125,9 @@ def buildEchonetMsg(data: Dict[str, Any]) -> bytearray:
         message = (message << 8) + data["DEOJCC"]
     else:
         raise ValueError(
-            "Value " + str(hex(data["DEOJCC"])) + " missing from SEO Class table. Check current ECHONETlite specs for any update."
+            "Value "
+            + str(hex(data["DEOJCC"]))
+            + " missing from SEO Class table. Check current ECHONETlite specs for any update."
         )
 
     message = (message << 8) + data["DEOJCI"]
@@ -160,7 +166,7 @@ def preparePayload(
     opc: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
     """Prepare a payload for ECHONET message.
-    
+
     Args:
         tid: Transaction ID
         deojgc: Destination ECHONET Group Code
@@ -168,7 +174,7 @@ def preparePayload(
         deojci: Destination ECHONET Instance Code
         esv: Service Element Value
         opc: List of Operation Property Code dictionaries
-        
+
     Returns:
         Dictionary containing the prepared payload
     """
