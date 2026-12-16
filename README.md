@@ -219,6 +219,9 @@ Extra Special thanks to 'sayurin' for offering up so many constructive ideas on 
 - [ECHONET Lite Specification, Version 1.13](https://echonet.jp/spec_v113_lite_en/)
 - [APPENDIX, Detailed Requirements for ECHONET Device objects, Release Q](https://echonet.jp/wp/wp-content/uploads/pdf/General/Standard/Release/Release_Q/Appendix_Release_Q_E.pdf)
 - [Machine Readable Appendix (MRA)](https://echonet.jp/spec_mra_rq/)
+- A machine-readable copy of the MRA (Release R, V1.3.0) is vendored under
+  `pychonet/mraData/` as reference material for contributors and development
+  tools. It is not imported at runtime and not included in the package.
 
 ## License
 
