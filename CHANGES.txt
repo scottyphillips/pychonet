@@ -110,3 +110,7 @@ Unreleased (December 2026)
                      -- Added unit tests for 13 previously untested device classes (suite: 429 -> 538)
                      -- Migrated flake8 config to .flake8 and ran black across the codebase
                      -- Documented purpose of vendored pychonet/mraData reference data
+                     -- Dropped Python 3.9/3.10 support (both EOL); requires-python now >=3.11
+                     -- README quickstart fixed for Python 3.12+ asyncio (get_event_loop -> get_running_loop)
+                     -- README setMessage examples corrected: EDT must be int, not bytes
+                     -- CI matrix now tests Python 3.11-3.14

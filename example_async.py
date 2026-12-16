@@ -28,7 +28,7 @@ def epc2str(gc, cc, pc):
 
 async def main(argv):
     udp = UDPServer()
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     udp.run("0.0.0.0", 3610, loop=loop)
     server = api(udp)
     server._debug_flag = True
