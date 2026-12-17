@@ -13,7 +13,7 @@ jobs:
     name: Validate tag against package version
     runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Compare git tag with pychonet/version.py
       run: |
         TAG="${GITHUB_REF_NAME#v}"
@@ -39,9 +39,9 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
@@ -56,9 +56,9 @@ jobs:
     runs-on: ubuntu-24.04
     needs: test
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.12"
     - name: Install build tooling
@@ -70,7 +70,7 @@ jobs:
     - name: Check distribution metadata
       run: twine check --strict dist/*
     - name: Upload dist artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: dist
         path: dist/
@@ -85,7 +85,7 @@ jobs:
       id-token: write  # mandatory for PyPI Trusted Publishing (OIDC)
     steps:
     - name: Download dist artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: dist
         path: dist/
@@ -102,9 +102,9 @@ jobs:
     permissions:
       contents: write  # create the GitHub Release and attach built artifacts
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Download dist artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: dist
         path: dist/
