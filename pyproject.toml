@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pychonet"
-version = "2.8.2"
+dynamic = ["version"]
 description = "A library for interfacing via the ECHONETlite protocol"
 readme = "README.md"
 license = "MIT"
@@ -78,3 +78,6 @@ exclude_lines = [
 [tool.setuptools]
 packages = ["pychonet", "pychonet.lib"]
 zip-safe = false
+
+[tool.setuptools.dynamic]
+version = {attr = "pychonet.version.__version__"}

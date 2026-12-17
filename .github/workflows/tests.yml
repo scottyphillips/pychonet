@@ -1,16 +1,19 @@
-name: Check for Syntax Errors
+name: Unit Tests
 
 on:
   push:
-    branches: [ master ]
+    branches: ["**"]
   pull_request:
     branches: [ master ]
 
-jobs:
-  build:
+permissions:
+  contents: read
 
+jobs:
+  lint-and-test:
     runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
 
