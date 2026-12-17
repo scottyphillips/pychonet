@@ -23,7 +23,7 @@ class MockECHONETAPIClient:
                     0x02: {  # EoJGC: housing/facility-related device group
                         0x8E: {  # EoJCC: distributed generator meter
                             0x01: {  # Instance code
-                                0x98: b"\x00\x00\x07\xe9\x00\x0c\x00\x1e",  # Date: 2025:12:30
+                                0x98: b"\x07\xe9\x0c\x1e",  # Date: 2025:12:30
                                 0xD4: b"\x01",  # Unit: 0.1 kWh
                                 0xE0: b"\x00\x01\x86\xa0",  # Cumulative AC input: 100000
                                 0xE2: b"\x00\x00\x4e\x20",  # Cumulative AC output: 20000
@@ -65,17 +65,19 @@ class TestDistributedGeneratorElectricEnergyMeter(unittest.IsolatedAsyncioTestCa
         unit = await meter.update(0xD4)
         self.assertEqual(unit, 0.1)
 
-    async def test_update_date_is_shadowed_by_super_range_hex(self):
-        """0x98 is in EPC_SUPER but has no super *function*, so update()
+    async def test_update_decodes_date_with_super_function(self):
+        """0x98 is decoded by the superclass function as YYYY:MM:DD.
 
-        returns the raw hex string instead of calling the class-level
-        _yyyy_mm_dd decoder. Documents existing library behaviour.
+        The EDT is four bytes: a two-byte year, then month and day.
         """
         api_connector = MockECHONETAPIClient()
         meter = DistributedGeneratorElectricEnergyMeter("192.168.1.68", api_connector)
 
         date = await meter.update(0x98)
-        self.assertEqual(date, "000007e9000c001e")
+        self.assertEqual(date, "2025:12:30")
+
+        meter._epc_data[0x98] = b"\x00\x00\x07\xe9\x00\x0c\x00\x1e"
+        self.assertIsNone(await meter.update(0x98, no_request=True))
 
     async def test_update_decodes_cumulative_energy(self):
         api_connector = MockECHONETAPIClient()

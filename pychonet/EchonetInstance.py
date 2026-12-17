@@ -422,7 +422,7 @@ class EchonetInstance:
         """
         return self._api._state[self._host]["instances"][self._eojgc][self._eojcc][
             self._eojci
-        ][ENL_SETMAP]
+        ].get(ENL_SETMAP, [])
 
     def getGetProperties(self) -> Any:  # EPC 0x9F
         """Get list of readable properties.
@@ -432,7 +432,7 @@ class EchonetInstance:
         """
         return self._api._state[self._host]["instances"][self._eojgc][self._eojcc][
             self._eojci
-        ][ENL_GETMAP]
+        ].get(ENL_GETMAP, [])
 
     def register_epc_function(
         self, epc: int, func: Any, op_code: Optional[Dict[str, Any]] = None
