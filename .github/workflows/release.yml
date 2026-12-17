@@ -24,6 +24,11 @@ jobs:
           echo "::error::Git tag '$TAG' does not match package version '$VERSION' in pychonet/version.py"
           exit 1
         fi
+        PYPI_CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://pypi.org/pypi/pychonet/${TAG}/json")"
+        if [ "$PYPI_CODE" = "200" ]; then
+          echo "::error::Version $TAG already exists on PyPI - refusing to re-release. Bump pychonet/version.py and re-tag."
+          exit 1
+        fi
 
   test:
     name: Test (Python ${{ matrix.python-version }})
@@ -89,3 +94,38 @@ jobs:
       with:
         packages-dir: dist/
         print-hash: true
+
+  github-release:
+    name: Create GitHub Release
+    runs-on: ubuntu-24.04
+    needs: publish
+    permissions:
+      contents: write  # create the GitHub Release and attach built artifacts
+    steps:
+    - uses: actions/checkout@v4
+    - name: Download dist artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: dist
+        path: dist/
+    - name: Extract release notes from CHANGES.txt
+      run: |
+        TAG="${GITHUB_REF_NAME#v}"
+        awk -v tag="$TAG" '
+          index($0, "v" tag ",") == 1 { found = 1 }
+          found && /^$/ { exit }
+          found { print }
+        ' CHANGES.txt > release_notes.md
+        if [ ! -s release_notes.md ]; then
+          echo "::warning::No CHANGES.txt section found for $TAG - GitHub will auto-generate the notes"
+          rm -f release_notes.md
+        fi
+    - name: Create GitHub Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if [ -s release_notes.md ]; then
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file release_notes.md --latest
+        else
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --latest
+        fi
