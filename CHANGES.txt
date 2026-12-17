@@ -99,14 +99,15 @@ v2.8.2, 20 Sep 2026 -- Added superclass EPC 0x8F (power-saving operation setting
                      -- Removed legacy setup files and cleaned up deprecated pyproject.toml options
                      -- README revised to reflect project maintenance status
 
-Unreleased (December 2026)
-                     -- Fix call_epc_function() dispatch: one-element EPC entries raised IndexError
+v2.8.3, 17 Dec 2026 -- Fix call_epc_function() dispatch: one-element EPC entries raised IndexError
                      -- and three-element entries silently dropped their fallback argument
                      -- Fix ElectricThermos EPC 0xE1 warmer-temperature decode crash
                      -- Correlate ECHONET responses with pending requests (#97)
                      -- Added MailingSensor class and registered missing device classes (#94)
                      -- Improved UDP server robustness (#95)
                      -- Python 3.9 compatibility fix, CI updates and optional logger guard (#98)
+                     -- Updated device objects and property tables to Release R rev.4 and MRA 1.4.0 (#99)
+                     -- Added docs/proposals change-proposal documents for review
                      -- Added unit tests for 13 previously untested device classes (suite: 429 -> 538)
                      -- Migrated flake8 config to .flake8 and ran black across the codebase
                      -- Documented purpose of vendored pychonet/mraData reference data
@@ -114,3 +115,6 @@ Unreleased (December 2026)
                      -- README quickstart fixed for Python 3.12+ asyncio (get_event_loop -> get_running_loop)
                      -- README setMessage examples corrected: EDT must be int, not bytes
                      -- CI matrix now tests Python 3.11-3.14
+                     -- Added GitHub Actions CI: lint + unit tests on every push; tagged
+                     -- releases publish to PyPI via Trusted Publishing (OIDC)
+                     -- Package version now sourced dynamically from pychonet/version.py
