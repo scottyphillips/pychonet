@@ -1,5 +1,5 @@
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int
+from pychonet.lib.epc_functions import _int
 
 
 def _0280E2(edt):
@@ -12,7 +12,7 @@ class ElectricEnergyMeter(EchonetInstance):
 
     EOJGC: 0x02 (Power Supply device group)
     EOJCC: 0x80 (Electric Energy Meter)
-    
+
     Properties:
         0x80 - Operation status (ON/OFF)
         0xE0 - Cumulative energy measurement value (unsigned long, 4 bytes)

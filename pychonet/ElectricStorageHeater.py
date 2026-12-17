@@ -8,7 +8,6 @@ from pychonet.lib.epc_functions import (
     _signed_int,
 )
 
-
 FAN_OPERATION = {0x31: "off", 0x32: "weak", 0x33: "strong"}
 HEAT_STORAGE_ABILITY = {0x30: "available", 0x31: "not available"}
 RADIATION_METHOD = {0x30: "With fan", 0x31: "Without fan"}

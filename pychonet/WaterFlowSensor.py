@@ -8,6 +8,7 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF
 
+
 class WaterFlowSensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # Water flow sensor class

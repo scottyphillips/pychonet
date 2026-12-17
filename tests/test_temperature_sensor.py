@@ -1,6 +1,6 @@
 """Unit tests for TemperatureSensor ECHONET device class."""
+
 import unittest
-from pychonet.EchonetInstance import EchonetInstance
 from pychonet.TemperatureSensor import TemperatureSensor, MEASURED_TEMP
 
 

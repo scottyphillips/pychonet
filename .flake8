@@ -1,0 +1,16 @@
+# Flake8 configuration.
+#
+# NOTE: flake8 does NOT read pyproject.toml — it only reads .flake8,
+# setup.cfg or tox.ini. These settings were previously placed under
+# [tool.flake8] in pyproject.toml where they were silently ignored.
+# Migrated 1:1 (values unchanged) on 2026-12-16.
+[flake8]
+max-complexity = 25
+doctests = True
+ignore = E501,W503,E203,D202,W504
+noqa-require-code = True
+# NOTE: the previous [tool.flake8] list also excluded a bare "lib", which
+# matched pychonet/lib/ by directory name (there is no top-level lib/).
+# That silently excluded all library code — including lib/epc.py — from
+# linting, so "lib" was dropped. bin/docs match real top-level dirs.
+exclude = .venv,.git,.tox,docs,venv,bin,deps,build

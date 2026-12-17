@@ -8,6 +8,7 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF
 
+
 class ElectricEnergySensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # Electric energy sensor class

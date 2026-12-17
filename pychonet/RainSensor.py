@@ -2,7 +2,7 @@
 
 # RainSensor class for ECHONET Lite
 # This class represents a rain sensor device in the ECHONET Lite protocol.
-# It provides methods to get and set the operation status, detection threshold level, 
+# It provides methods to get and set the operation status, detection threshold level,
 # and read the rain detection occurrence status.
 # The class uses the EchonetInstance class to interact with the ECHONET Lite API.
 #  Author: Scott Phillips
@@ -21,12 +21,19 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_31_8_LEVELS
 
+
 class RainSensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # Rain sensor class
-        0x80: [_int, {0x30: 'ON', 0x31: 'OFF'}],  # "Operation status",
+        0x80: [_int, {0x30: "ON", 0x31: "OFF"}],  # "Operation status",
         0xB0: [_int, DICT_31_8_LEVELS],  # "Detection threshold level",
-        0xB1: [_int, {0x41: 'Rain detection status found', 0x42: 'Rain detection status not found'}],  # "Rain detection status",
+        0xB1: [
+            _int,
+            {
+                0x41: "Rain detection status found",
+                0x42: "Rain detection status not found",
+            },
+        ],  # "Rain detection status",
     }
 
     def __init__(self, host, api_connector=None, instance=0x01):

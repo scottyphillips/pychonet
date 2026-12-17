@@ -71,7 +71,7 @@ class LightingSystem(EchonetInstance):
         Returns:
             list|None: Effect list or None
         """
-        if (max_num := self._epc_data.get(ENL_SCENE_MAX)) != None:
+        if (max_num := self._epc_data.get(ENL_SCENE_MAX)) is not None:
             effect_list = [EFFECT_OFF]
             for i in range(1, _int(max_num) + 1):
                 effect_list.append("scene " + str(i))

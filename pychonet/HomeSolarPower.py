@@ -1,6 +1,6 @@
 from deprecated import deprecated
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int
+from pychonet.lib.epc_functions import _int
 
 
 # 0xD0 System-interconnected type
@@ -93,6 +93,6 @@ class HomeSolarPower(EchonetInstance):
 
     async def getOutputPowerRestraintStatus(self):  # EPC 0xD1
         return await self.getMessage(0xD1)
-    
+
     async def getMeasuredInstantPower(self):  # EPC 0xE0
         return await self.getMessage(0xE0)

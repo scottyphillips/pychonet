@@ -7,7 +7,6 @@ from pychonet.lib.epc_functions import (
     _signed_int,
 )
 
-
 TOLERANCE_CLASSES = {code: f"n{code}" for code in range(1, 8)}
 TOLERANCE_CLASSES[0xFF] = "other"
 ENERGY_UNITS = {

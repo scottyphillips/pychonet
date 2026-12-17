@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any, ByteString, Union
+from typing import Any, Union
 from pychonet.lib.const import MANUFACTURERS
 
 # Data States
@@ -112,7 +112,10 @@ def _int(edt, values: dict = {}, non_value: Any = "Invalid setting"):  # unsigne
     else:
         return int.from_bytes(edt, "big")
 
-def _unsigned_long(edt, values: dict = {}, non_value: Any = "Invalid setting"):  # unsigned long
+
+def _unsigned_long(
+    edt, values: dict = {}, non_value: Any = "Invalid setting"
+):  # unsigned long
     data_long = int.from_bytes(edt, "big")
     if len(values):
         return values.get(data_long, non_value)
@@ -120,7 +123,9 @@ def _unsigned_long(edt, values: dict = {}, non_value: Any = "Invalid setting"): 
         return data_long
 
 
-def _unsigned_short(edt, values: dict = {}, non_value: Any = "Invalid setting"):  # unsigned short
+def _unsigned_short(
+    edt, values: dict = {}, non_value: Any = "Invalid setting"
+):  # unsigned short
     data_short = int.from_bytes(edt, "big")
     if len(values):
         return values.get(data_short, non_value)
@@ -128,7 +133,9 @@ def _unsigned_short(edt, values: dict = {}, non_value: Any = "Invalid setting"):
         return data_short
 
 
-def _signed_long(edt, values: dict = {}, non_value: Any = "Invalid setting"):  # signed long
+def _signed_long(
+    edt, values: dict = {}, non_value: Any = "Invalid setting"
+):  # signed long
     data_long = int.from_bytes(edt, byteorder="big", signed=True)
     if len(values):
         return values.get(data_long, non_value)
@@ -137,7 +144,7 @@ def _signed_long(edt, values: dict = {}, non_value: Any = "Invalid setting"):  #
 
 
 def _call_int(data: Union[bytes, list]):
-    if type(data) == list:
+    if isinstance(data, list):
         if len(data) == 3:
             return _int(data[0], data[1], data[2])
         elif len(data) == 2:

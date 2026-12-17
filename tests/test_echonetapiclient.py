@@ -30,7 +30,6 @@ from pychonet.lib.const import (
 )
 from pychonet.lib.functions import decodeEchonetMsg
 
-
 HOST = "172.16.1.3"
 OTHER_HOST = "172.16.1.4"
 AIRCON = (0x01, 0x30, 0x01)
@@ -283,9 +282,7 @@ class TestRequestCorrelation(unittest.IsolatedAsyncioTestCase):
                         (ENL_PRODUCT_CODE, b"TEST"),
                         (ENL_UID, b"\xfe" + b"\x01" * 16),
                     ] + properties
-                await self.receive(
-                    packet(tid, NODE, GETRES, properties)
-                )
+                await self.receive(packet(tid, NODE, GETRES, properties))
                 self.assertTrue(await task)
                 self.assertTrue(self.api.state[HOST]["discovered"])
                 self.assert_clean()
@@ -461,9 +458,7 @@ class TestRequestCorrelation(unittest.IsolatedAsyncioTestCase):
 
     async def test_tid_exhaustion_returns_queue_busy_without_overwrite(self):
         self.api._opc_counts.update(dict.fromkeys(range(1, 0x10000), 3))
-        result = await self.api.echonetMessage(
-            HOST, *AIRCON, GET, [{"EPC": 0xA4}]
-        )
+        result = await self.api.echonetMessage(HOST, *AIRCON, GET, [{"EPC": 0xA4}])
         self.assertIsNone(result)
         self.assertTrue(self.sent.empty())
         self.assertEqual(len(self.api._opc_counts), 0xFFFF)

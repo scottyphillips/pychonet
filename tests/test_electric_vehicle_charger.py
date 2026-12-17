@@ -1,4 +1,5 @@
 """Unit tests for ElectricVehicleCharger ECHONET device class."""
+
 import unittest
 from pychonet.ElectricVehicleCharger import ElectricVehicleCharger
 
@@ -21,11 +22,14 @@ class MockECHONETAPIClient:
                                 0xC5: b"\x00\x00\x00\x64",  # Rated charge capacity (100 Wh)
                                 0xC7: b"\x41",  # Vehicle connection and chargeable status: Connected to vehicle, Chargeable
                                 0xCC: b"\x12",  # Charger type: AC_HLC (charging only)
-                                0xD3: b"\x00\x00\x05\xF8",  # Measured instantaneous charging electric power (1520 W)
+                                0xD3: b"\x00\x00\x05\xf8",  # Measured instantaneous charging electric power (1520 W)
                                 0xDA: b"\x44",  # Operating mode setting: Standby
                                 0xE6: b"\x00\x32",  # Vehicle ID (50)
                                 0x9F: [0x80, 0xC5, 0xC7, 0xD3, 0xDA, 0xE6],  # GETMAP
-                                0x9E: [0x80, 0xDA],  # SETMAP (read-only for most properties)
+                                0x9E: [
+                                    0x80,
+                                    0xDA,
+                                ],  # SETMAP (read-only for most properties)
                             }
                         },
                     },
@@ -44,8 +48,8 @@ class TestElectricVehicleCharger(unittest.IsolatedAsyncioTestCase):
     """Test cases for ElectricVehicleCharger device class.
 
     Uses EOJX codes: group=0x02, class=0xA1 (Electric vehicle charger)
-    
-    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS 
+
+    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS
     applies decoding to return formatted values.
     """
 
@@ -71,7 +75,9 @@ class TestElectricVehicleCharger(unittest.IsolatedAsyncioTestCase):
         charger = ElectricVehicleCharger("192.168.1.50", api_connector)
 
         status = await charger.getVehicleConnectionAndChargeableStatus()
-        self.assertEqual(status, b"\x41")  # Connected to vehicle, Chargeable (raw bytes)
+        self.assertEqual(
+            status, b"\x41"
+        )  # Connected to vehicle, Chargeable (raw bytes)
 
     async def test_getMeasuredInstantaneousChargingElectricPower_returns_bytes(self):
         """Test getMeasuredInstantaneousChargingElectricPower returns raw bytes."""

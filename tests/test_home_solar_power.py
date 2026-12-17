@@ -1,4 +1,5 @@
 """Unit tests for HomeSolarPower ECHONET device class."""
+
 import unittest
 from pychonet.HomeSolarPower import HomeSolarPower
 
@@ -17,8 +18,8 @@ class MockECHONETAPIClient:
                     0x02: {  # EoJGC (Class Group Code) for System-interconnected type
                         0x79: {  # EoJCC (Class Code) for Home Solar Power
                             0x01: {  # Instance code
-                                0xE0: b"\x00\x00\x0A\xF8",  # Measured instant power (2088W)
-                                0xE1: b"\x00\x00\x51\xE0",  # Measured cumul power (20960 Wh = 20.96 kWh)
+                                0xE0: b"\x00\x00\x0a\xf8",  # Measured instant power (2088W)
+                                0xE1: b"\x00\x00\x51\xe0",  # Measured cumul power (20960 Wh = 20.96 kWh)
                                 0xD0: b"\x00",  # System-interconnected type (reverse acceptable)
                                 0xD1: b"\x44",  # Output power restraint status (Not restraining)
                                 0x9F: [0xE0, 0xE1, 0xD0, 0xD1],  # GETMAP
@@ -65,7 +66,9 @@ class TestHomeSolarPower(unittest.IsolatedAsyncioTestCase):
         solar_power = HomeSolarPower("192.168.1.100", api_connector)
 
         sys_type = await solar_power.update(0xD0)
-        self.assertEqual(sys_type, "System interconnected (reverse power flow acceptable)")
+        self.assertEqual(
+            sys_type, "System interconnected (reverse power flow acceptable)"
+        )
 
 
 if __name__ == "__main__":

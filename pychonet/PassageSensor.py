@@ -28,6 +28,7 @@ PASSAGE_DIRECTION_MAP = {
     0x39: "passage not located",
 }
 
+
 class PassageSensor(EchonetInstance):
     """
     PassageSensor implements the Echonet Lite protocol for passage detection devices.
@@ -53,8 +54,8 @@ class PassageSensor(EchonetInstance):
         :param api_connector: Optional API connector for sending messages.
         :param instance: Instance number (0x01–0x7F). 0x00 is all-instance.
         """
-        self._eojgc = 0x00          # Class group code
-        self._eojcc = 0x27          # Class code for passage sensor
+        self._eojgc = 0x00  # Class group code
+        self._eojcc = 0x27  # Class code for passage sensor
         EchonetInstance.__init__(
             self, host, self._eojgc, self._eojcc, instance, api_connector
         )

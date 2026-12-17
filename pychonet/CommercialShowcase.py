@@ -6,7 +6,6 @@ from pychonet.lib.epc_functions import (
     _signed_int,
 )
 
-
 # Operation mode enums for releases F-H and I-latest
 DICT_COMMERCIALSHOWCASE_OPERATION_MODE = {
     0x41: "cooling",
@@ -118,7 +117,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setOperationMode(self, mode):
         """Set the operation mode of the showcase.
-        
+
         Args:
             mode: One of 'cooling', 'nonCooling', 'defrosting', 'draining', or 'other'
         """
@@ -132,14 +131,14 @@ class CommercialShowcase(EchonetInstance):
     # Group information (EPC 0xCA) - release dependent
     async def getGroupInformation(self):
         """Get group information to link showcases with outdoor units for showcases.
-        
+
         Note: Required for releases I and later, optional for earlier releases.
         """
         return await self.getMessage(0xCA)
 
     async def setGroupInformation(self, group_id):
         """Set group information (optional).
-        
+
         Args:
             group_id: Group ID from 1-253 or None to clear
         """
@@ -148,7 +147,7 @@ class CommercialShowcase(EchonetInstance):
     # Showcase type (EPC 0xD0) - get only
     async def getShowcaseType(self):
         """Get the showcase type.
-        
+
         Returns one of: 'nonFluorocarbonInverter', 'inverter', or 'other'
         """
         return await self.getMessage(0xD0)
@@ -156,7 +155,7 @@ class CommercialShowcase(EchonetInstance):
     # Door type (EPC 0xD1) - get only
     async def getDoorType(self):
         """Get the door type of the showcase.
-        
+
         Returns one of: 'open' or 'closed'
         """
         return await self.getMessage(0xD1)
@@ -164,7 +163,7 @@ class CommercialShowcase(EchonetInstance):
     # Refrigerator type (EPC 0xD2) - get only
     async def getRefrigeratorType(self):
         """Get the refrigerator type.
-        
+
         Returns one of: 'separate' or 'builtIn'
         """
         return await self.getMessage(0xD2)
@@ -172,7 +171,7 @@ class CommercialShowcase(EchonetInstance):
     # Shape type (EPC 0xD3) - get only
     async def getShapeType(self):
         """Get the shape type of the showcase.
-        
+
         Returns one of: 'box', 'desktop', 'tripleGlass', 'quadrupleQuintupleGlass',
                         'reachIn', 'glassTop', 'multistageOpenAndCeilingBlowoff',
                         'multistageOpenAndBacksideBlowoff', 'flat', 'walkIn', or 'other'
@@ -182,7 +181,7 @@ class CommercialShowcase(EchonetInstance):
     # Purpose type (EPC 0xD4) - get only
     async def getPurposeType(self):
         """Get the purpose of the showcase.
-        
+
         Returns one of: 'refrigeration' or 'freezing'
         """
         return await self.getMessage(0xD4)
@@ -194,7 +193,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setInternalLightingOperationStatus(self, status):
         """Set the internal lighting on/off status.
-        
+
         Args:
             status: 'on' or 'off'
         """
@@ -207,7 +206,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setExternalLightingOperationStatus(self, status):
         """Set the external lighting on/off status.
-        
+
         Args:
             status: 'on' or 'off'
         """
@@ -220,7 +219,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setCompressorOperationStatus(self, status):
         """Set the compressor on/off status.
-        
+
         Args:
             status: 'on' or 'off'
         """
@@ -249,7 +248,7 @@ class CommercialShowcase(EchonetInstance):
     # Heater operation status (EPC 0xE7) - get only
     async def getHeaterOperationStatus(self):
         """Get the on/off status of heater for hot function.
-        
+
         Note: Only available for showcases with hot function, required for those units.
         """
         return await self.getMessage(0xE7)
@@ -271,7 +270,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setTargetInsideBrightness(self, percentage):
         """Set the target inside brightness level.
-        
+
         Args:
             percentage: Brightness level from 0 to 100
         """
@@ -284,7 +283,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setTargetOutsideBrightness(self, percentage):
         """Set the target outside brightness level.
-        
+
         Args:
             percentage: Brightness level from 0 to 100
         """
@@ -297,7 +296,7 @@ class CommercialShowcase(EchonetInstance):
 
     async def setTargetInsideTemperature(self, temperature):
         """Set the target inside temperature.
-        
+
         Args:
             temperature: Temperature from -127 to 126 degrees Celsius
         """

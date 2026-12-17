@@ -8,7 +8,7 @@
 
 # author: Scott Phillips
 # date: 2026-02
-# license: MIT 
+# license: MIT
 
 # +----------------------------+------+--------------------------------+-----------+------+--------+--------+-----------+
 # | Property Name              | EPC  | Contents (Value Range)         | Data Type | Size | Access | Mandat.| Announce. |
@@ -22,17 +22,24 @@
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_31_8_LEVELS, DICT_30_ON_OFF
 
+
 class CigaretteSensor(EchonetInstance):
     EPC_FUNCTIONS = {
         # Cigarette sensor class
         0x80: [_int, DICT_30_ON_OFF],  # "Operation status",
         0xB0: [_int, DICT_31_8_LEVELS],  # "Detection threshold level",
-        0xB1: [_int, {0x41: 'Smoke (cigarette) detection status found', 0x42: 'Smoke (cigarette) detection status not found'}],  # "Smoke (cigarette) detection status",
+        0xB1: [
+            _int,
+            {
+                0x41: "Smoke (cigarette) detection status found",
+                0x42: "Smoke (cigarette) detection status not found",
+            },
+        ],  # "Smoke (cigarette) detection status",
     }
 
     def __init__(self, host, api_connector=None, instance=0x1):
         self._eojgc = 0x00
-        self._eojcc = 0x05
+        self._eojcc = 0x1A
         EchonetInstance.__init__(
             self, host, self._eojgc, self._eojcc, instance, api_connector
         )
@@ -51,7 +58,3 @@ class CigaretteSensor(EchonetInstance):
 
     async def getSmokeDetectionStatus(self):
         return await self.getMessage(0xB1)
-
-
-
-

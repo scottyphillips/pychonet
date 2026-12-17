@@ -1,6 +1,7 @@
 """Unit tests for ElectricWaterHeater ECHONET device class."""
+
 import unittest
-from pychonet.EchonetInstance import EchonetInstance, call_epc_function
+from pychonet.EchonetInstance import call_epc_function
 from pychonet.ElectricWaterHeater import ElectricWaterHeater
 from pychonet.lib.epc_functions import EPC_SUPER_FUNCTIONS
 
@@ -70,7 +71,9 @@ class TestElectricWaterHeater(unittest.IsolatedAsyncioTestCase):
 
         # Note: Operation status for water heater is typically EPC 0xB2 (water heating status)
         result = await heater.update(0xB2)
-        self.assertEqual(result, "not heating")  # Value from DICT_41_HEATING_NOT_HEATING
+        self.assertEqual(
+            result, "not heating"
+        )  # Value from DICT_41_HEATING_NOT_HEATING
 
     async def test_getHotWaterSupplyStatus(self):
         """Test get hot water supply status returns correct value."""
@@ -78,7 +81,9 @@ class TestElectricWaterHeater(unittest.IsolatedAsyncioTestCase):
         heater = ElectricWaterHeater("192.168.1.60", api_connector)
 
         result = await heater.update(0xC3)
-        self.assertEqual(result, "Supplying hot water")  # Value from DICT_41_HEATING_NOT_HEATING
+        self.assertEqual(
+            result, "Supplying hot water"
+        )  # Value from DICT_41_HEATING_NOT_HEATING
 
     async def test_getMeasuredHotWaterAmount(self):
         """Test get measured amount of hot water remaining."""

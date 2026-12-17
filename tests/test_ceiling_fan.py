@@ -1,4 +1,5 @@
 """Unit tests for CeilingFan ECHONET device class."""
+
 import unittest
 from pychonet.CeilingFan import CeilingFan
 
@@ -7,8 +8,8 @@ class MockECHONETAPIClient:
     """Mock API client for testing CeilingFan functionality.
 
     Uses EOJX codes: group=0x01, class=0x3A (Ceiling Fan)
-    
-    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS 
+
+    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS
     applies decoding to return formatted values.
     """
 
@@ -19,11 +20,11 @@ class MockECHONETAPIClient:
                     0x01: {  # EoJGC (Class Group Code) for Air conditioner-related device
                         0x3A: {  # EoJCC (Class Code) for Ceiling Fan
                             0x01: {  # Instance code
-                                0x80: b"\x30",   # Operation status: on
-                                0xF0: b"\x35",   # Fan speed: 50% (raw bytes)
-                                0xF1: b"\x42",   # Fan direction: reverse
-                                0xF2: b"\x30",   # Oscillation: on
-                                0xF3: b"\x30",   # Light status: on
+                                0x80: b"\x30",  # Operation status: on
+                                0xF0: b"\x35",  # Fan speed: 50% (raw bytes)
+                                0xF1: b"\x42",  # Fan direction: reverse
+                                0xF2: b"\x30",  # Oscillation: on
+                                0xF3: b"\x30",  # Light status: on
                                 0x9F: [0x80, 0xF0, 0xF1, 0xF2, 0xF3],  # GETMAP
                                 0x9E: [0x80, 0xF0, 0xF1, 0xF2, 0xF3],  # SETMAP
                             }
@@ -44,8 +45,8 @@ class TestCeilingFan(unittest.IsolatedAsyncioTestCase):
     """Test cases for CeilingFan device class.
 
     Uses EOJX codes: group=0x01, class=0x3A (Ceiling Fan)
-    
-    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS 
+
+    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS
     applies decoding to return formatted values.
     """
 

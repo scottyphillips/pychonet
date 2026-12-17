@@ -11,9 +11,9 @@ class MockECHONETAPIClient:
                     0x00: {
                         0x03: {
                             0x01: {
-                                0x80: b'\x31',  # Operation status: OFF
-                                0xB1: b'\x41',  # Emergency occurrence status: Found
-                                0xBF: b'\x00',  # Emergency status resetting: Reset
+                                0x80: b"\x31",  # Operation status: OFF
+                                0xB1: b"\x41",  # Emergency occurrence status: Found
+                                0xBF: b"\x00",  # Emergency status resetting: Reset
                                 0x9F: [0x80, 0xB1],  # GETMAP
                                 0x9E: [0x80],  # SETMAP
                             }
@@ -33,17 +33,17 @@ class TestEmergencyButton(unittest.IsolatedAsyncioTestCase):
         button = EmergencyButton("192.168.1.150", api_connector)
 
         status = await button.getOperationStatus()
-        self.assertEqual(status, b'\x31')  # OFF
+        self.assertEqual(status, b"\x31")  # OFF
 
         status = await button.update(0x80)
-        expected = 'off'  # DICT_30_ON_OFF[0x31] = 'off'
+        expected = "off"  # DICT_30_ON_OFF[0x31] = 'off'
         self.assertEqual(status, expected)
 
     async def test_setOperationStatus(self):
         api_connector = MockECHONETAPIClient()
         button = EmergencyButton("192.168.1.150", api_connector)
 
-        result = await button.setOperationStatus('on')
+        result = await button.setOperationStatus("on")
         self.assertTrue(result)
 
     async def test_getEmergencyOccurrenceStatus(self):
@@ -51,9 +51,9 @@ class TestEmergencyButton(unittest.IsolatedAsyncioTestCase):
         button = EmergencyButton("192.168.1.150", api_connector)
 
         status = await button.getEmergencyOccurrenceStatus()
-        self.assertEqual(status, b'\x41')  # Found
+        self.assertEqual(status, b"\x41")  # Found
         status = await button.update(0xB1)
-        expected = 'Found'
+        expected = "Found"
         self.assertEqual(status, expected)
 
     async def test_resetEmergencyOccurrenceStatus(self):
@@ -64,5 +64,5 @@ class TestEmergencyButton(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

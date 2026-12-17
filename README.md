@@ -8,7 +8,7 @@ A Python library for interfacing with the ECHONET Lite protocol as commonly used
 Useful for interfacing with HVACs, lighting systems, electric car chargers, solar systems,
 distribution panel meters, water heaters, and many other devices that support ECHONET Lite.
 
-Designed to work with Python 3.9+. Built on asyncio for compatibility with Home Assistant
+Designed to work with Python 3.11+ (tested on 3.11-3.14). Built on asyncio for compatibility with Home Assistant
 and other async frameworks.
 
 > ⚠️ **Project status: maintenance mode.** This project is no longer under active feature development. Sayurin's [pyhems](https://github.com/sayurin/pyhems) is a modern, actively developed alternative.
@@ -31,10 +31,13 @@ import asyncio
 from pychonet.lib.udpserver import UDPServer
 from pychonet import ECHONETAPIClient as api
 
-udp = UDPServer()
-loop = asyncio.get_event_loop()
-udp.run("0.0.0.0", 3610, loop=loop)
-server = api(server=udp)
+async def main():
+    udp = UDPServer()
+    udp.run("0.0.0.0", 3610, loop=asyncio.get_running_loop())
+    server = api(server=udp)
+    # ...the snippets below run inside this coroutine...
+
+asyncio.run(main())
 ```
 
 ### Configure the client
@@ -111,13 +114,13 @@ data = await device.update([0x80], no_request=True)
 ### Write EPC values
 
 ```python
-# Set a single EPC
-await device.setMessage(0x80, b'\x30')  # operating status = on
+# Set a single EPC (EDT is an int, not bytes)
+await device.setMessage(0x80, 0x30)  # operating status = on
 
 # Set multiple EPCs
 await device.setMessages([
-    {'EPC': 0x80, 'EDT': b'\x30'},
-    {'EPC': 0xB3, 'EDT': b'\x41'},
+    {'EPC': 0x80, 'EDT': 0x30},
+    {'EPC': 0xB3, 'EDT': 0x41},
 ])
 ```
 
@@ -226,12 +229,12 @@ Extra Special thanks to 'sayurin' for offering up so many constructive ideas on 
 - [ECHONET Lite Specification, Version 1.14](https://echonet.jp/spec_v114_lite_en/)
 - [Device Object Appendix, Release R rev.4](https://echonet.jp/spec_object_rr4_en/)
 - [Machine Readable Appendix 1.4.0, Release R rev.3](https://echonet.jp/spec_mra_rr3/)
-
-The `mraData` directory holds the official MRA 1.4.0 archive. The archive's
-`metaData.json` reports `dataVersion` as `1.3.2`; this field keeps the value
-supplied by the Consortium. The files are reference data and are not installed
-with the package: `bin/generate_epc_mra.py` copies the property names that
-`EPC_CODE` lacks into `pychonet/lib/epc_mra.py`.
+- A machine-readable copy of the MRA 1.4.0 archive is vendored under
+  `pychonet/mraData/` as reference material for contributors and development
+  tools. It is not imported at runtime and not included in the package. The
+  archive's `metaData.json` reports `dataVersion` as `1.3.2`; this field keeps
+  the value supplied by the Consortium. `bin/generate_epc_mra.py` copies the
+  property names that `EPC_CODE` lacks into `pychonet/lib/epc_mra.py`.
 
 ## License
 

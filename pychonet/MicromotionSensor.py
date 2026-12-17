@@ -10,7 +10,8 @@ from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF, DICT_31_8_LEVELS
 
 # Custom dictionary for micromotion detection status
-DICT_41_MICROMOTION_STATUS = {0x41: 'detected', 0x42: 'not_detected'}
+DICT_41_MICROMOTION_STATUS = {0x41: "detected", 0x42: "not_detected"}
+
 
 class MicromotionSensor(EchonetInstance):
     """Echonet Lite Micromotion Sensor implementation.
@@ -23,20 +24,22 @@ class MicromotionSensor(EchonetInstance):
 
     # Mapping of EPC codes to (function, optional mapping dictionary)
     EPC_FUNCTIONS = {
-        0x80: [_int, DICT_30_ON_OFF],            # Operation status (ON/OFF)
-        0xB0: [_int, DICT_31_8_LEVELS],          # Detection threshold level (8 steps)
+        0x80: [_int, DICT_30_ON_OFF],  # Operation status (ON/OFF)
+        0xB0: [_int, DICT_31_8_LEVELS],  # Detection threshold level (8 steps)
         0xB1: [_int, DICT_41_MICROMOTION_STATUS],  # Micromotion detection status
-        0xB2: _int,                              # Detection counter (unsigned short)
-        0xBC: _int,                              # Sampling count (unsigned short)
-        0xBD: _int,                              # Sampling cycle (unsigned short, msec)
+        0xB2: _int,  # Detection counter (unsigned short)
+        0xBC: _int,  # Sampling count (unsigned short)
+        0xBD: _int,  # Sampling cycle (unsigned short, msec)
     }
 
     def __init__(self, host, api_connector=None, instance=0x1):
         # The class/group codes for a micromotion sensor. These values are
         # placeholders; replace with the correct codes if they differ.
         self._eojgc = 0x00
-        self._eojcc = 0x1E
-        EchonetInstance.__init__(self, host, self._eojgc, self._eojcc, instance, api_connector)
+        self._eojcc = 0x26
+        EchonetInstance.__init__(
+            self, host, self._eojgc, self._eojcc, instance, api_connector
+        )
 
     # ---- Operation status -------------------------------------------------
     async def getOperationStatus(self):

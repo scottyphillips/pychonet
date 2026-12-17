@@ -42,8 +42,7 @@
 # +--------------------------------------------+-------+----------------------------------------------------+-----------+------+---------+-------+---------+
 
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int, _swap_dict
-
+from pychonet.lib.epc_functions import _int
 
 # Heating status values
 HEATING_STATUS = {
@@ -179,47 +178,59 @@ class CombinationMicrowaveOven(EchonetInstance):
 
     EPC_FUNCTIONS = {
         # --- Standard device properties ---
-        0x80: [_int, {0x30: "on", 0x31: "off"}],           # Operation status
+        0x80: [_int, {0x30: "on", 0x31: "off"}],  # Operation status
         # --- Device-specific properties ---
-        0xB0: [_int, {0x41: "open", 0x42: "closed"}],      # Door open/close status
-        0xB1: [_int, HEATING_STATUS],                        # Heating status
-        0xB2: [_int, {                                       # Heating setting
-            0x41: "start",
-            0x42: "suspend",
-            0x43: "stop",
-        }],
-        0xE0: [_int, HEATING_MODES],                         # Heating mode setting
-        0xE1: [_int, {                                       # Automatic heating setting
-            0x41: "automatic",
-            0x42: "manual",
-            0xFF: None,
-        }],
-        0xE2: [_int, {                                       # Automatic heating level
-            0x31: 1,
-            0x32: 2,
-            0x33: 3,
-            0x34: 4,
-            0x35: 5,
-            0xFF: None,
-        }],
-        0xD0: _int,                                          # Automatic heating menu (raw code)
-        0xD1: [_int, OVEN_MODES],                            # Oven mode setting
-        0xD5: [_int, {                                       # Oven preheating setting
-            0x41: "with-preheating",
-            0x42: "without-preheating",
-            0xFF: None,
-        }],
-        0xD6: [_int, FERMENTING_MODES],                      # Fermenting mode setting
-        0xE3: _chamber_temperature,                          # Chamber temperature (°C)
-        0xE4: _food_temperature,                             # Food temperature (°C)
-        0xE5: _hh_mm_ss,                                     # Heating time (HH:MM:SS)
-        0xE6: _hh_mm_ss,                                     # Remaining heating time
-        0xE7: _microwave_power,                              # Microwave heating power (W)
-        0xE8: _prompt_messages,                              # Prompt message setting
-        0xE9: _accessories_bitmap,                           # Accessories bitmap
+        0xB0: [_int, {0x41: "open", 0x42: "closed"}],  # Door open/close status
+        0xB1: [_int, HEATING_STATUS],  # Heating status
+        0xB2: [
+            _int,
+            {  # Heating setting
+                0x41: "start",
+                0x42: "suspend",
+                0x43: "stop",
+            },
+        ],
+        0xE0: [_int, HEATING_MODES],  # Heating mode setting
+        0xE1: [
+            _int,
+            {  # Automatic heating setting
+                0x41: "automatic",
+                0x42: "manual",
+                0xFF: None,
+            },
+        ],
+        0xE2: [
+            _int,
+            {  # Automatic heating level
+                0x31: 1,
+                0x32: 2,
+                0x33: 3,
+                0x34: 4,
+                0x35: 5,
+                0xFF: None,
+            },
+        ],
+        0xD0: _int,  # Automatic heating menu (raw code)
+        0xD1: [_int, OVEN_MODES],  # Oven mode setting
+        0xD5: [
+            _int,
+            {  # Oven preheating setting
+                0x41: "with-preheating",
+                0x42: "without-preheating",
+                0xFF: None,
+            },
+        ],
+        0xD6: [_int, FERMENTING_MODES],  # Fermenting mode setting
+        0xE3: _chamber_temperature,  # Chamber temperature (°C)
+        0xE4: _food_temperature,  # Food temperature (°C)
+        0xE5: _hh_mm_ss,  # Heating time (HH:MM:SS)
+        0xE6: _hh_mm_ss,  # Remaining heating time
+        0xE7: _microwave_power,  # Microwave heating power (W)
+        0xE8: _prompt_messages,  # Prompt message setting
+        0xE9: _accessories_bitmap,  # Accessories bitmap
         # 0xEA: display string (Set only — not decoded on GET)
-        0xEB: _two_stage_duration,                           # Two-stage durations
-        0xEC: _two_stage_power,                              # Two-stage powers (W)
+        0xEB: _two_stage_duration,  # Two-stage durations
+        0xEC: _two_stage_power,  # Two-stage powers (W)
     }
 
     def __init__(self, host: str, api, instance: int = 0x01):

@@ -69,18 +69,18 @@ def _0287C8(edt):
 
 def _0287D0EF(edt):
     """Measurement channel data (EPC 0xD0-0xEF).
-    
+
     The EPC code itself identifies the channel (0xD0=channel 1, 0xD1=channel 2, etc.).
     This function returns the flat measurement data for the specific channel identified
     by the EPC that was used.
-    
+
     Format: [electric_energy(4 bytes uint32), current_r(2 bytes int16), current_t(2 bytes int16)]
     Total: 8 bytes. Current values divided by 10, 0x7FFE = Not measured.
     """
     electric_energy = int.from_bytes(edt[0:4], "big", signed=False)
     current_r = float(int.from_bytes(edt[4:6], "big", signed=True)) / 10
     current_t = float(int.from_bytes(edt[6:8], "big", signed=True)) / 10
-    
+
     # Handle "Not measured" codes
     if electric_energy == 0xFFFFFFFE:
         electric_energy = None  # Not measured
@@ -88,17 +88,17 @@ def _0287D0EF(edt):
         current_r = None
     if current_t == 3276.6:
         current_t = None
-    
+
     return {
         "electric_energy_kwh": electric_energy,
         "current_r_phase_a": current_r,
-        "current_t_phase_a": current_t
+        "current_t_phase_a": current_t,
     }
 
 
 def _0287B2(edt):
     """Channel range specification for cumulative amount of electric power consumption measurement (simplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte)]
     """
     start_channel = edt[0]
@@ -108,7 +108,7 @@ def _0287B2(edt):
 
 def _0287B4(edt):
     """Channel range specification for instantaneous current measurement (simplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte)]
     """
     start_channel = edt[0]
@@ -118,7 +118,7 @@ def _0287B4(edt):
 
 def _0287B5(edt):
     """Measured instantaneous current list (simplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte), then for each channel: r_phase(2 bytes int16), t_phase(2 bytes int16)]
     Each current value divided by 10, 0x7FFE = Not measured.
     """
@@ -127,22 +127,23 @@ def _0287B5(edt):
     currents = []
     for i in range(range_count):
         offset = 2 + i * 4
-        r_phase = float(int.from_bytes(edt[offset:offset+2], "big", signed=True)) / 10
-        t_phase = float(int.from_bytes(edt[offset+2:offset+4], "big", signed=True)) / 10
+        r_phase = (
+            float(int.from_bytes(edt[offset : offset + 2], "big", signed=True)) / 10
+        )
+        t_phase = (
+            float(int.from_bytes(edt[offset + 2 : offset + 4], "big", signed=True)) / 10
+        )
         if r_phase == 3276.6:
             r_phase = None
         if t_phase == 3276.6:
             t_phase = None
-        currents.append({
-            "r_phase_a": r_phase,
-            "t_phase_a": t_phase
-        })
+        currents.append({"r_phase_a": r_phase, "t_phase_a": t_phase})
     return {"start_channel": start_channel, "range": range_count, "currents": currents}
 
 
 def _0287B6(edt):
     """Channel range specification for instantaneous power consumption measurement (simplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte)]
     """
     start_channel = edt[0]
@@ -152,7 +153,7 @@ def _0287B6(edt):
 
 def _0287B9(edt):
     """Channel range specification for cumulative amount of electric power consumption measurement (duplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte)]
     Max range is 30 for duplex.
     """
@@ -166,22 +167,21 @@ def _0287BA(edt):
     values = []
     for x in range(0, edt[1]):
         offset = x * 8 + 2
-        normal_dir = int.from_bytes(edt[offset:offset+4], "big", signed=False)
-        reverse_dir = int.from_bytes(edt[offset+4:offset+8], "big", signed=False)
+        normal_dir = int.from_bytes(edt[offset : offset + 4], "big", signed=False)
+        reverse_dir = int.from_bytes(edt[offset + 4 : offset + 8], "big", signed=False)
         if normal_dir == 0xFFFFFFFE:
             normal_dir = None
         if reverse_dir == 0xFFFFFFFE:
             reverse_dir = None
-        values.append({
-            "normal_direction_kwh": normal_dir,
-            "reverse_direction_kwh": reverse_dir
-        })
+        values.append(
+            {"normal_direction_kwh": normal_dir, "reverse_direction_kwh": reverse_dir}
+        )
     return {"start": edt[0], "range": edt[1], "values": values}
 
 
 def _0287BB(edt):
     """Channel range specification for instantaneous current measurement (duplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte)]
     Max range is 60 for duplex.
     """
@@ -192,7 +192,7 @@ def _0287BB(edt):
 
 def _0287BC(edt):
     """Measured instantaneous current list (duplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte), then for each channel: r_phase(2 bytes int16), t_phase(2 bytes int16)]
     Each current value divided by 10, 0x7FFE = Not measured.
     """
@@ -201,22 +201,23 @@ def _0287BC(edt):
     currents = []
     for i in range(range_count):
         offset = 2 + i * 4
-        r_phase = float(int.from_bytes(edt[offset:offset+2], "big", signed=True)) / 10
-        t_phase = float(int.from_bytes(edt[offset+2:offset+4], "big", signed=True)) / 10
+        r_phase = (
+            float(int.from_bytes(edt[offset : offset + 2], "big", signed=True)) / 10
+        )
+        t_phase = (
+            float(int.from_bytes(edt[offset + 2 : offset + 4], "big", signed=True)) / 10
+        )
         if r_phase == 3276.6:
             r_phase = None
         if t_phase == 3276.6:
             t_phase = None
-        currents.append({
-            "r_phase_a": r_phase,
-            "t_phase_a": t_phase
-        })
+        currents.append({"r_phase_a": r_phase, "t_phase_a": t_phase})
     return {"start_channel": start_channel, "range": range_count, "currents": currents}
 
 
 def _0287BD(edt):
     """Channel range specification for instantaneous power consumption measurement (duplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte)]
     Max range is 60 for duplex.
     """
@@ -227,7 +228,7 @@ def _0287BD(edt):
 
 def _0287BE(edt):
     """Measured instantaneous power consumption list (duplex).
-    
+
     Format: [start_channel(1 byte), range(1 byte), then for each channel: power(4 bytes int32)]
     0x7FFFFFFE = Not measured.
     """
@@ -242,19 +243,19 @@ def _0287BE(edt):
 
 def _0287C3(edt):
     """Historical data of measured cumulative amounts of electric energy (normal direction).
-    
+
     Format: [day_high(1 byte), day_low(1 byte), then 48 x 4 bytes for each half-hourly reading]
     Each reading is uint32, multiply by unit from EPC 0xC2.
     0xFFFFFFFE = Not measured.
     """
     if len(edt) < 98:  # 2 (day) + 48*4 (data) = 194 bytes minimum
         return {"error": "Data too short"}
-    
+
     day = int.from_bytes(edt[0:2], "big")
     readings = []
     for i in range(48):
         offset = 2 + i * 4
-        reading = int.from_bytes(edt[offset:offset+4], "big", signed=False)
+        reading = int.from_bytes(edt[offset : offset + 4], "big", signed=False)
         if reading == 0xFFFFFFFE:
             reading = None  # Not measured
         readings.append(reading)
@@ -263,19 +264,19 @@ def _0287C3(edt):
 
 def _0287C4(edt):
     """Historical data of measured cumulative amounts of electric energy (reverse direction).
-    
+
     Format: [day_high(1 byte), day_low(1 byte), then 48 x 4 bytes for each half-hourly reading]
     Each reading is uint32, multiply by unit from EPC 0xC2.
     0xFFFFFFFE = Not measured.
     """
     if len(edt) < 98:
         return {"error": "Data too short"}
-    
+
     day = int.from_bytes(edt[0:2], "big")
     readings = []
     for i in range(48):
         offset = 2 + i * 4
-        reading = int.from_bytes(edt[offset:offset+4], "big", signed=False)
+        reading = int.from_bytes(edt[offset : offset + 4], "big", signed=False)
         if reading == 0xFFFFFFFE:
             reading = None  # Not measured
         readings.append(reading)
@@ -284,13 +285,13 @@ def _0287C4(edt):
 
 def _028788(edt):
     """Fault status - indicates whether a fault has occurred.
-    
+
     0x41 = Fault occurred (異常あり / true)
     0x42 = No fault has occurred (異常なし / false)
     """
-    if edt == b'\x41':
+    if edt == b"\x41":
         return True  # Fault occurred
-    elif edt == b'\x42':
+    elif edt == b"\x42":
         return False  # No fault
     else:
         return None
@@ -298,12 +299,12 @@ def _028788(edt):
 
 def _028789(edt):
     """Fault description - describes the type of fault.
-    
+
     Returns a dict with fault code and description.
     """
     if len(edt) < 2:
         return {"code": None, "description": "Invalid data"}
-    
+
     fault_code = int.from_bytes(edt[0:2], "big")
     descriptions = {
         0x0000: "No fault",
@@ -316,7 +317,7 @@ def _028789(edt):
         0x0007: "Recover operation not required",
         0x0009: "User-definable domain",
     }
-    
+
     # Range-based entries
     if 0x000A <= fault_code <= 0x0013:
         descriptions[fault_code] = "Abnormal event or the tripping of a safety device"
@@ -334,13 +335,15 @@ def _028789(edt):
         descriptions[fault_code] = "Repair location unknown"
     elif fault_code == 0x03FF:
         descriptions[fault_code] = "Fault"
-    
-    return {"code": fault_code, "description": descriptions.get(fault_code, "Unknown fault")}
+
+    return {
+        "code": fault_code,
+        "description": descriptions.get(fault_code, "Unknown fault"),
+    }
 
 
 class DistributionPanelMeter(EchonetInstance):
     EPC_FUNCTIONS = {
-        
         # Energy/voltage/current properties (0xC0-0xC8)
         0xC0: _int,  # Measured cumulative amount of electric energy (normal direction)
         0xC1: _int,  # Measured cumulative amount of electric energy (reverse direction)
@@ -351,7 +354,6 @@ class DistributionPanelMeter(EchonetInstance):
         0xC6: _signed_int,  # Measured instantaneous amount of electric energy
         0xC7: _0287C7,  # Measured instantaneous currents
         0xC8: _0287C8,  # Measured instantaneous voltages
-
         # Measurement channels 1-32 (0xD0-0xEF) - 8 bytes each
         # commented out because pansonic smart cosmo has a firmware bug where it will not respond to these properties even if defined in getmap.
         # 0xD0: _0287D0EF,  # Measurement channel 1
@@ -386,17 +388,15 @@ class DistributionPanelMeter(EchonetInstance):
         # 0xED: _0287D0EF,  # Measurement channel 30
         # 0xEE: _0287D0EF,  # Measurement channel 31
         # 0xEF: _0287D0EF,  # Measurement channel 32
-
         # Simplex metering properties (0xB0-0xB7)
         0xB0: _int,  # Master rated capacity
         0xB1: _int,  # Number of measurement channels (simplex)
         # 0xB2: _0287B2,  # Channel range specification for cumulative amount of electric power consumption measurement (simplex)
         0xB3: _0287B3,  # Measured cumulative amount of electric power consumption list (simplex)
-        #0xB4: _0287B4,  # Channel range specification for instantaneous current measurement (simplex)
-        #0xB5: _0287B5,  # Measured instantaneous current list (simplex)
+        # 0xB4: _0287B4,  # Channel range specification for instantaneous current measurement (simplex)
+        # 0xB5: _0287B5,  # Measured instantaneous current list (simplex)
         # 0xB6: _0287B6,  # Channel range specification for instantaneous power consumption measurement (simplex)
         0xB7: _0287B7,  # Measured instantaneous power consumption list (simplex)
-
         # Duplex metering properties (0xB8-0xBE)
         0xB8: _int,  # Number of measurement channels (duplex)
         # 0xB9: _0287B9,  # Channel range specification for cumulative amount of electric power consumption measurement (duplex)

@@ -1,5 +1,5 @@
 # AirSpeedSensor class for Echonet Lite protocol implementation in Python.
-# This class represents an air speed sensor device that can be controlled and monitored using the Echonet Lite protocol. 
+# This class represents an air speed sensor device that can be controlled and monitored using the Echonet Lite protocol.
 # It provides methods to get and set the operation status and to get the measured value of air speed and air flow direction.
 
 # author: Scotty
@@ -7,6 +7,7 @@
 
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF
+
 
 class AirSpeedSensor(EchonetInstance):
     EPC_FUNCTIONS = {

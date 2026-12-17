@@ -1,7 +1,6 @@
 from typing import Dict
 from deprecated import deprecated
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.GeneralLighting import ENL_BRIGHTNESS, ENL_COLOR_TEMP
 from pychonet.lib.const import EFFECT_OFF, ENL_OFF, ENL_ON, ENL_SETMAP, ENL_STATUS
 from pychonet.lib.epc_functions import DICT_30_ON_OFF, DICT_30_TRUE_FALSE
 from pychonet.lib.epc_functions import _int, _swap_dict
@@ -119,7 +118,7 @@ class CeilingFan(EchonetInstance):
         return await super().setMessage(ENL_STATUS, ENL_OFF)
 
     """
-    setFanSpeedPercent set the desired fan speed in percentage. Will be rounded to the nearest 10% value. 
+    setFanSpeedPercent set the desired fan speed in percentage. Will be rounded to the nearest 10% value.
 
     param fans_speed: An int representing the fan speed.
     """
@@ -140,7 +139,7 @@ class CeilingFan(EchonetInstance):
         return await self.getMessage(ENL_FANSPEED_PERCENT)
 
     """
-    setFanDirection set the fan direction 
+    setFanDirection set the fan direction
 
     param fan_direction: An string representing the fan direction
                             e.g: 'forward', 'reverse'.

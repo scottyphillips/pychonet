@@ -64,36 +64,42 @@ class TestDeviceAppendix(unittest.IsolatedAsyncioTestCase):
         no_data = bytes.fromhex("fffffffe")
         history = b"\x00\x01" + count + no_data * 47
         timestamp = bytes.fromhex("07ea 0b 1a 0c 1e 00")
-        meter, _api = device(0x028E, {
-            0xA0: count,
-            0xA1: history,
-            0xA2: timestamp + count,
-            0xB4: no_data,
-            0xB6: b"\xff\xff" + no_data * 48,
-            0xB7: timestamp + no_data,
-            0xD4: b"\x02",
-            0xD7: b"\x03",
-            0xD8: b"\xff",
-            0xD9: b"\x07",
-            0xE0: count,
-            0xE4: no_data,
-        })
+        meter, _api = device(
+            0x028E,
+            {
+                0xA0: count,
+                0xA1: history,
+                0xA2: timestamp + count,
+                0xB4: no_data,
+                0xB6: b"\xff\xff" + no_data * 48,
+                0xB7: timestamp + no_data,
+                0xD4: b"\x02",
+                0xD7: b"\x03",
+                0xD8: b"\xff",
+                0xD9: b"\x07",
+                0xE0: count,
+                0xE4: no_data,
+            },
+        )
         self.assertIsInstance(meter, DistributedGeneratorElectricEnergyMeter)
 
-        self.assertEqual(await meter.update(), {
-            0xA0: 12345,
-            0xA1: {"day": 1, "readings_48_half_hourly": [12345] + [None] * 47},
-            0xA2: {"time": "2026-11-26T12:30:00", "electric_energy": 12345},
-            0xB4: None,
-            0xB6: {"day": None, "readings_48_half_hourly": [None] * 48},
-            0xB7: {"time": "2026-11-26T12:30:00", "electric_energy": None},
-            0xD4: 0.01,
-            0xD7: "n3",
-            0xD8: "other",
-            0xD9: "n7",
-            0xE0: 12345,
-            0xE4: None,
-        })
+        self.assertEqual(
+            await meter.update(),
+            {
+                0xA0: 12345,
+                0xA1: {"day": 1, "readings_48_half_hourly": [12345] + [None] * 47},
+                0xA2: {"time": "2026-11-26T12:30:00", "electric_energy": 12345},
+                0xB4: None,
+                0xB6: {"day": None, "readings_48_half_hourly": [None] * 48},
+                0xB7: {"time": "2026-11-26T12:30:00", "electric_energy": None},
+                0xD4: 0.01,
+                0xD7: "n3",
+                0xD8: "other",
+                0xD9: "n7",
+                0xE0: 12345,
+                0xE4: None,
+            },
+        )
         self.assertEqual(await meter.update(0xE4, no_request=True), None)
         meter._epc_data[0xE4] = count
         self.assertEqual(await meter.update(0xE4, no_request=True), 12345)
@@ -104,43 +110,50 @@ class TestDeviceAppendix(unittest.IsolatedAsyncioTestCase):
     async def test_frequency_regulation_decodes_history_and_settings(self):
         timestamp = bytes.fromhex("07ea 0b 1a 0c 1e")
         power = bytes.fromhex("0000002a fffffff6 7ffffffe 80000000 7fffffff")
-        regulator, api = device(0x02A7, {
-            0x98: timestamp[:4],
-            0xC8: b"\x30",
-            0xC9: timestamp[4:] + b"\x05",
-            0xCA: b"\x01",
-            0xCB: b"\x00\x01\x00\x0a" + timestamp * 2,
-            0xCC: b"\x31",
-            0xCD: timestamp,
-            0xCE: timestamp + power + b"\x00" * (55 * 4),
-            0xD0: b"\x07\xd0",
-            0xD1: b"\x02\x79\x01",
-            0xD5: b"\x01\x03\x80\x02",
-        }, settable=(0xCD,))
+        regulator, api = device(
+            0x02A7,
+            {
+                0x98: timestamp[:4],
+                0xC8: b"\x30",
+                0xC9: timestamp[4:] + b"\x05",
+                0xCA: b"\x01",
+                0xCB: b"\x00\x01\x00\x0a" + timestamp * 2,
+                0xCC: b"\x31",
+                0xCD: timestamp,
+                0xCE: timestamp + power + b"\x00" * (55 * 4),
+                0xD0: b"\x07\xd0",
+                0xD1: b"\x02\x79\x01",
+                0xD5: b"\x01\x03\x80\x02",
+            },
+            settable=(0xCD,),
+        )
         self.assertIsInstance(regulator, FrequencyRegulation)
         self.assertEqual(EOJX_CLASS[0x02][0xA7], "Frequency regulation")
 
-        self.assertEqual(await regulator.update(), {
-            0x98: "2026:11:26",
-            0xC8: "on",
-            0xC9: "12:30:05",
-            0xCA: "time synchronization successful",
-            0xCB: {
-                "stored_entries": 1,
-                "capacity": 10,
-                "oldest": "2026-11-26T12:30",
-                "latest": "2026-11-26T12:30",
+        self.assertEqual(
+            await regulator.update(),
+            {
+                0x98: "2026:11:26",
+                0xC8: "on",
+                0xC9: "12:30:05",
+                0xCA: "time synchronization successful",
+                0xCB: {
+                    "stored_entries": 1,
+                    "capacity": 10,
+                    "oldest": "2026-11-26T12:30",
+                    "latest": "2026-11-26T12:30",
+                },
+                0xCC: "disabled",
+                0xCD: "2026-11-26T12:30",
+                0xCE: {
+                    "time": "2026-11-26T12:30",
+                    "readings_w": [42, -10, None, None, None] + [0] * 55,
+                },
+                0xD0: 20_000,
+                0xD1: "027901",
+                0xD5: {"available_modes": 0x0103, "active_modes": 0x8002},
             },
-            0xCC: "disabled",
-            0xCD: "2026-11-26T12:30",
-            0xCE: {
-                "time": "2026-11-26T12:30",
-                "readings_w": [42, -10, None, None, None] + [0] * 55,
-            },
-            0xD0: 20_000,
-            0xD1: "027901",
-            0xD5: {"available_modes": 0x0103, "active_modes": 0x8002},
-        })
+        )
 
         new_timestamp = bytes.fromhex("07ea 0b 19 01 02")
         self.assertTrue(
@@ -148,22 +161,32 @@ class TestDeviceAppendix(unittest.IsolatedAsyncioTestCase):
         )
         esv, opc = api.requests[-1]
         self.assertEqual(esv, SETC)
-        self.assertEqual(encoded(regulator, esv, opc), [
-            {"EPC": 0xCD, "PDC": 6, "EDT": new_timestamp},
-        ])
+        self.assertEqual(
+            encoded(regulator, esv, opc),
+            [
+                {"EPC": 0xCD, "PDC": 6, "EDT": new_timestamp},
+            ],
+        )
         regulator._epc_data[0xCD] = new_timestamp
-        self.assertEqual(await regulator.update(0xCD, no_request=True), "2026-11-25T01:02")
+        self.assertEqual(
+            await regulator.update(0xCD, no_request=True), "2026-11-25T01:02"
+        )
 
     def test_fault_description_recognizes_combined_codes(self):
         decode = EPC_SUPER_FUNCTIONS[0x89]
-        self.assertEqual(decode(b"\x03\xe9")["fault classification"], "Repair location unknown")
+        self.assertEqual(
+            decode(b"\x03\xe9")["fault classification"], "Repair location unknown"
+        )
         self.assertEqual(
             decode(b"\x03\xff")["fault classification"],
             "Recovery method or fault location unknown",
         )
         self.assertEqual(
             decode(b"\x10\x07"),
-            {"fault classification": "Recover operation no required", "error code": 0x10},
+            {
+                "fault classification": "Recover operation no required",
+                "error code": 0x10,
+            },
         )
 
     def test_current_date_setting_is_decoded_for_every_device(self):
@@ -197,23 +220,48 @@ class TestExistingDeviceCoverage(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(await meter.update(0xE1))
 
     async def test_storage_heater_reads_signed_temperatures_and_status(self):
-        heater, _ = device(ElectricStorageHeater, {
-            0xBB: b"\xfb", 0xBE: b"\x7e", 0xC2: b"\xff\xf6",
-            0xA1: b"\x32", 0xC0: b"\x30", 0xC7: b"\x31",
-        })
-        self.assertEqual(await heater.update(), {
-            0xBB: -5, 0xBE: None, 0xC2: -10,
-            0xA1: "weak", 0xC0: "on", 0xC7: "Without fan",
-        })
+        heater, _ = device(
+            ElectricStorageHeater,
+            {
+                0xBB: b"\xfb",
+                0xBE: b"\x7e",
+                0xC2: b"\xff\xf6",
+                0xA1: b"\x32",
+                0xC0: b"\x30",
+                0xC7: b"\x31",
+            },
+        )
+        self.assertEqual(
+            await heater.update(),
+            {
+                0xBB: -5,
+                0xBE: None,
+                0xC2: -10,
+                0xA1: "weak",
+                0xC0: "on",
+                0xC7: "Without fan",
+            },
+        )
 
     async def test_rice_cooker_reports_cooking_and_removal_states(self):
-        cooker, _ = device(RiceCooker, {
-            0xB0: b"\x42", 0xB1: b"\x43", 0xE5: b"\x41", 0xE6: b"\x42",
-        })
-        self.assertEqual(await cooker.update(), {
-            0xB0: "closed", 0xB1: "Rice cooking in progress",
-            0xE5: "Removed", 0xE6: "Installed",
-        })
+        cooker, _ = device(
+            RiceCooker,
+            {
+                0xB0: b"\x42",
+                0xB1: b"\x43",
+                0xE5: b"\x41",
+                0xE6: b"\x42",
+            },
+        )
+        self.assertEqual(
+            await cooker.update(),
+            {
+                0xB0: "closed",
+                0xB1: "Rice cooking in progress",
+                0xE5: "Removed",
+                0xE6: "Installed",
+            },
+        )
 
     async def test_micromotion_writes_two_byte_sampling_properties(self):
         sensor, api = device(MicromotionSensor, {}, (0xB2, 0xBC, 0xBD))
@@ -224,20 +272,32 @@ class TestExistingDeviceCoverage(unittest.IsolatedAsyncioTestCase):
         ):
             self.assertTrue(await setter(1000))
             esv, opc = api.requests[-1]
-            self.assertEqual(encoded(sensor, esv, opc), [
-                {"EPC": epc, "PDC": 2, "EDT": b"\x03\xe8"},
-            ])
+            self.assertEqual(
+                encoded(sensor, esv, opc),
+                [
+                    {"EPC": epc, "PDC": 2, "EDT": b"\x03\xe8"},
+                ],
+            )
 
     async def test_activity_sensor_reads_standard_properties(self):
-        sensor, api = device(ActivityAmountSensor, {
-            0xE0: b"\x33", 0xE1: b"\x00\x80", 0xE2: b"\x34",
-        })
+        sensor, api = device(
+            ActivityAmountSensor,
+            {
+                0xE0: b"\x33",
+                0xE1: b"\x00\x80",
+                0xE2: b"\x34",
+            },
+        )
         self.assertEqual(await sensor.getActivityAmountLevel2(), b"\x34")
         self.assertEqual(await sensor.getMaximumNumberOfHumanBodyIds(), b"\x00\x80")
         self.assertEqual(await sensor.getMeasuredActivityAmount(), b"\x33")
-        self.assertEqual([opc[0]["EPC"] for esv, opc in api.requests], [0xE2, 0xE1, 0xE0])
+        self.assertEqual(
+            [opc[0]["EPC"] for esv, opc in api.requests], [0xE2, 0xE1, 0xE0]
+        )
         self.assertTrue(all(esv == GET for esv, _opc in api.requests))
-        self.assertEqual(await sensor.update(), {0xE0: 0x33, 0xE1: 128, 0xE2: "level-4"})
+        self.assertEqual(
+            await sensor.update(), {0xE0: 0x33, 0xE1: 128, 0xE2: "level-4"}
+        )
 
 
 if __name__ == "__main__":

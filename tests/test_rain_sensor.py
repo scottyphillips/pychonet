@@ -1,8 +1,7 @@
 # tests/test_rain_sensor.py
 import unittest
-from unittest.mock import AsyncMock, patch
-from pychonet.EchonetInstance import EchonetInstance
 from pychonet.RainSensor import RainSensor
+
 
 class MockECHONETAPIClient:
     def __init__(self):
@@ -12,9 +11,9 @@ class MockECHONETAPIClient:
                     0x00: {  # EoJGC (Class Group Code) for Rain Sensor
                         0x13: {  # EoJCC (Class Code) for Rain Sensor
                             0x01: {  # Instance code
-                                0x80: b'\x30',  # Operation status: 0x30 = 'ON'
-                                0xB0: b'\x35',  # Detection threshold level: 0x35 = 'level-5'
-                                0xB1: b'\x42',  # Rain detection status: 0x42 = 'not found'
+                                0x80: b"\x30",  # Operation status: 0x30 = 'ON'
+                                0xB0: b"\x35",  # Detection threshold level: 0x35 = 'level-5'
+                                0xB1: b"\x42",  # Rain detection status: 0x42 = 'not found'
                                 0x9F: [0x80, 0xB0, 0xB1],  # GETMAP
                                 0x9E: [0x80, 0xB0],  # SETMAP
                             }
@@ -39,10 +38,10 @@ class TestRainSensor(unittest.IsolatedAsyncioTestCase):
 
         status = await sensor.getOperationStatus()
         print(status)
-        self.assertEqual(status, b'\x30')  # 'on'
+        self.assertEqual(status, b"\x30")  # 'on'
 
         status = await sensor.update(0x80)
-        expected = 'on'
+        expected = "on"
         self.assertEqual(status, expected)
 
     async def test_setOperationStatus(self):
@@ -58,10 +57,10 @@ class TestRainSensor(unittest.IsolatedAsyncioTestCase):
         sensor = RainSensor("192.168.1.7", api_connector)
 
         level = await sensor.getDetectionThresholdLevel()
-        self.assertEqual(level, b'\x35')  # 'level-5'
+        self.assertEqual(level, b"\x35")  # 'level-5'
 
         status = await sensor.update(0xB0)
-        expected = 'level-5'
+        expected = "level-5"
         self.assertEqual(status, expected)
 
     async def test_setDetectionThresholdLevel(self):
@@ -77,12 +76,12 @@ class TestRainSensor(unittest.IsolatedAsyncioTestCase):
         sensor = RainSensor("192.168.1.7", api_connector)
 
         status = await sensor.getRainDetectionStatus()
-        self.assertEqual(status, b'\x42')  # 'not found'
+        self.assertEqual(status, b"\x42")  # 'not found'
 
         result = await sensor.update(0xB1)
-        expected = 'Rain detection status not found'
+        expected = "Rain detection status not found"
         self.assertEqual(result, expected)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

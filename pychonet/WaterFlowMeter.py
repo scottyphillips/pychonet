@@ -1,6 +1,6 @@
 from deprecated import deprecated
 from pychonet.EchonetInstance import EchonetInstance
-from pychonet.lib.epc_functions import _int, _signed_int, _to_string
+from pychonet.lib.epc_functions import _int, _to_string
 import struct
 
 

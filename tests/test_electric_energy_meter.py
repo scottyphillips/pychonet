@@ -1,4 +1,5 @@
 """Unit tests for ElectricEnergyMeter ECHONET device class."""
+
 import unittest
 from pychonet.ElectricEnergyMeter import ElectricEnergyMeter
 
@@ -8,8 +9,8 @@ class MockECHONETAPIClient:
 
     Uses EOJX codes: group=0x02, class=0x80 (Electric energy meter)
     EPCs cover operation status and cumulative energy readings
-    
-    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS 
+
+    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS
     applies decoding to return formatted values.
     """
 
@@ -20,11 +21,13 @@ class MockECHONETAPIClient:
                     0x02: {  # EoJGC (Class Group Code) for Power Supply device
                         0x80: {  # EoJCC (Class Code) for Electric Energy Meter
                             0x01: {  # Instance code
-                                0x80: b"\x30",   # Operation status: on
-                                0xE0: b"\x00\x00\x01\xF4",  # Accumulated energy: 500 kWh (raw bytes)
-                                0xE2: b"\x01",     # Energy unit decimal places: 0.1 kWh
-                                0xE3: b"\xFF" * 192,  # Measurement log 1: past 24 hours (all unmeasured)
-                                0xE4: b"\xFF" * 2880,  # Measurement log 2: past 45 days (all unmeasured)
+                                0x80: b"\x30",  # Operation status: on
+                                0xE0: b"\x00\x00\x01\xf4",  # Accumulated energy: 500 kWh (raw bytes)
+                                0xE2: b"\x01",  # Energy unit decimal places: 0.1 kWh
+                                0xE3: b"\xff"
+                                * 192,  # Measurement log 1: past 24 hours (all unmeasured)
+                                0xE4: b"\xff"
+                                * 2880,  # Measurement log 2: past 45 days (all unmeasured)
                                 0x9F: [0x80, 0xE0, 0xE2, 0xE3, 0xE4],  # GETMAP
                                 0x9E: [0x80],  # SETMAP
                             }
@@ -45,8 +48,8 @@ class TestElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
     """Test cases for ElectricEnergyMeter device class.
 
     Uses EOJX codes: group=0x02, class=0x80 (Electric energy meter)
-    
-    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS 
+
+    Note: getMessage() returns raw bytes. Only update() with EPC_FUNCTIONS
     applies decoding to return formatted values.
     """
 
@@ -72,7 +75,7 @@ class TestElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = ElectricEnergyMeter("192.168.1.80", api_connector)
 
         energy = await meter.getAccumulatedEnergyLeft()
-        self.assertEqual(energy, b"\x00\x00\x01\xF4")  # 500 kWh (raw bytes)
+        self.assertEqual(energy, b"\x00\x00\x01\xf4")  # 500 kWh (raw bytes)
 
     async def test_get_energy_unit_decimal_places(self):
         """Test getEnergyUnitDecimalPlaces returns raw bytes."""
@@ -88,7 +91,7 @@ class TestElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = ElectricEnergyMeter("192.168.1.80", api_connector)
 
         log = await meter.getMeasurementLog1()
-        self.assertEqual(log, b"\xFF" * 192)  # past 24 hours (raw bytes)
+        self.assertEqual(log, b"\xff" * 192)  # past 24 hours (raw bytes)
 
     async def test_get_measurement_log_2_returns_bytes(self):
         """Test getMeasurementLog2 returns raw bytes."""
@@ -96,7 +99,7 @@ class TestElectricEnergyMeter(unittest.IsolatedAsyncioTestCase):
         meter = ElectricEnergyMeter("192.168.1.80", api_connector)
 
         log = await meter.getMeasurementLog2()
-        self.assertEqual(log, b"\xFF" * 2880)  # past 45 days (raw bytes)
+        self.assertEqual(log, b"\xff" * 2880)  # past 45 days (raw bytes)
 
     async def test_update_returns_all_properties(self):
         """Test update method returns dictionary with all properties."""

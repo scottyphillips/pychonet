@@ -32,12 +32,13 @@ from pychonet.lib.const import (
 from pychonet.lib.epc_functions import EPC_SUPER_FUNCTIONS
 from pychonet.lib.functions import MAX_TID_VALUE, buildEchonetMsg, decodeEchonetMsg
 
+
 class ECHONETAPIClient:
     """ECHONET API client for handling ECHONETLite communication."""
 
     def __init__(self, server: Any):
         """Initialize the ECHONET API client.
-        
+
         Args:
             server: UDPServer instance for sending and receiving messages
         """
@@ -56,15 +57,21 @@ class ECHONETAPIClient:
         self._receive_callbacks: Dict[str, List[Callable[[bool], Any]]] = {}
         self._discover_callback: Optional[Callable[[str], Any]] = None
         self._waiting: Dict[str, int] = {}
-        self._last_activity: Dict[str, float] = {}  # host -> monotonic timestamp of last received packet
+        self._last_activity: Dict[str, float] = (
+            {}
+        )  # host -> monotonic timestamp of last received packet
 
-    async def echonetMessageReceived(
+    # noqa rationale: receive-side state machine (TID correlation, OPC
+    # loop, availability flip, callback dispatch, result publication).
+    # The mutation ordering is covered by regression tests but extraction
+    # risks subtle protocol bugs; deferred to a future focused session.
+    async def echonetMessageReceived(  # noqa: C901
         self,
         raw_data: bytes,
         addr: Tuple[str, int],
     ) -> None:
         """Handle incoming ECHONET messages.
-        
+
         Args:
             raw_data: Raw bytes of the received message
             addr: Tuple of (host IP, port) from the sender
@@ -72,6 +79,7 @@ class ECHONETAPIClient:
         updated = False
         host = addr[0]
         import time as _time
+
         self._last_activity[host] = _time.monotonic()
         is_discovery = False
 
@@ -152,16 +160,16 @@ class ECHONETAPIClient:
                         f"Packet received from {host} for user definition class group 0x0F"
                     )
                     self._logger(f"Full packet details are {processed_data}")
-                    self._logger(f"ignoring packet but please notify devs on Github.")
+                    self._logger("ignoring packet but please notify devs on Github.")
             else:  # process each EPC in order
                 if epc == ENL_SETMAP or epc == ENL_GETMAP or epc == ENL_STATMAP:
                     map = EPC_SUPER_FUNCTIONS[epc](opc["EDT"])
                     self._state[host]["instances"][seojgc][seojcc][seojci][epc] = map
                 elif epc in (ENL_UID, ENL_MANUFACTURER, ENL_PRODUCT_CODE):
                     try:
-                        self._state[host]["instances"][seojgc][seojcc][seojci][
-                            epc
-                        ] = EPC_SUPER_FUNCTIONS[epc](opc["EDT"])
+                        self._state[host]["instances"][seojgc][seojcc][seojci][epc] = (
+                            EPC_SUPER_FUNCTIONS[epc](opc["EDT"])
+                        )
                     except KeyError as e:
                         if self._debug_flag:
                             self._logger(
@@ -237,7 +245,7 @@ class ECHONETAPIClient:
                 if _key.startswith(host):
                     for receive_func in self._receive_callbacks[_key]:
                         await receive_func(False)
-            
+
         else:
             # Call update callback functions
             if updated and key in self._update_callbacks:
@@ -263,10 +271,10 @@ class ECHONETAPIClient:
         host: str = ENL_MULTICAST_ADDRESS,
     ) -> List[Any]:
         """Discover devices on the network.
-        
+
         Args:
             host: Host to discover (default: multicast address)
-            
+
         Returns:
             List of discovered device information
         """
@@ -281,7 +289,11 @@ class ECHONETAPIClient:
             ]
         return await self.echonetMessage(host, 0x0E, 0xF0, 0x01, GET, opc)
 
-    async def echonetMessage(
+    # noqa rationale: send-side counterpart sharing the same TID /
+    # _message_list / _failure_list / _waiting protocol and its documented
+    # invariants (results belong to sender; timed-out TIDs stay reserved).
+    # Callback-dispatch dedup with echonetMessageReceived deferred with it.
+    async def echonetMessage(  # noqa: C901
         self,
         host: str,
         deojgc: int,
@@ -291,7 +303,7 @@ class ECHONETAPIClient:
         opc: List[Dict[str, Any]],
     ) -> bool:
         """Send an ECHONET message and await response.
-        
+
         Args:
             host: Destination host IP
             deojgc: Destination ECHONET Group Code
@@ -299,7 +311,7 @@ class ECHONETAPIClient:
             deojci: Destination ECHONET Instance Code
             esv: Service Element Value
             opc: List of OPC dictionaries with EPC, PDC, EDT
-            
+
         Returns:
             True if message was successful, False otherwise, None if queue is full
         """
@@ -456,13 +468,13 @@ class ECHONETAPIClient:
         eojci: int,
     ) -> Dict[int, Any]:
         """Get property maps for a device.
-        
+
         Args:
             host: Device host IP
             eojgc: ECHONET Group Code
             eojcc: ECHONET Class Code
             eojci: ECHONET Instance Code
-            
+
         Returns:
             Dictionary containing STATMAP, GETMAP, and SETMAP
         """
@@ -487,13 +499,13 @@ class ECHONETAPIClient:
         eojci: int,
     ) -> Dict[str, Any]:
         """Get device identification information.
-        
+
         Args:
             host: Device host IP
             eojgc: ECHONET Group Code
             eojcc: ECHONET Class Code
             eojci: ECHONET Instance Code
-            
+
         Returns:
             Dictionary containing UID and manufacturer information
         """
@@ -512,7 +524,7 @@ class ECHONETAPIClient:
         opc_data: Dict[str, Any],
     ) -> None:
         """Process discovered device data.
-        
+
         Args:
             host: Device host IP
             opc_data: OPC data from discovery response
@@ -570,7 +582,7 @@ class ECHONETAPIClient:
         fn: Callable[[], Any],
     ) -> None:
         """Register an async update callback.
-        
+
         Args:
             host: Device host IP
             eojgc: ECHONET Group Code
@@ -592,7 +604,7 @@ class ECHONETAPIClient:
         fn: Callable[[], Any],
     ) -> None:
         """Register an async receive callback.
-        
+
         Args:
             host: Device host IP
             eojgc: ECHONET Group Code
@@ -613,7 +625,7 @@ class ECHONETAPIClient:
         eojci: int,
     ) -> None:
         """Unregister all async update callbacks for a device.
-        
+
         Args:
             host: Device host IP
             eojgc: ECHONET Group Code
@@ -632,7 +644,7 @@ class ECHONETAPIClient:
         eojci: int,
     ) -> None:
         """Unregister all async receive callbacks for a device.
-        
+
         Args:
             host: Device host IP
             eojgc: ECHONET Group Code
@@ -642,7 +654,6 @@ class ECHONETAPIClient:
         key = f"{host}-{eojgc}-{eojcc}-{eojci}"
         if key in self._receive_callbacks:
             self._receive_callbacks[key].clear()
-
 
     # ------------------------------------------------------------------
     # Public configuration and state management API

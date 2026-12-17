@@ -7,8 +7,7 @@ from pprint import pprint
 from pychonet.lib.udpserver import UDPServer
 
 from pychonet import ECHONETAPIClient as api
-from pychonet.lib.const import (ENL_GETMAP, ENL_MANUFACTURER, ENL_SETMAP,
-                                ENL_UID)
+from pychonet.lib.const import ENL_GETMAP, ENL_MANUFACTURER, ENL_SETMAP, ENL_UID
 from pychonet.lib.eojx import EOJX_CLASS, EOJX_GROUP
 from pychonet.lib.epc import EPC_CODE, EPC_SUPER
 
@@ -29,7 +28,7 @@ def epc2str(gc, cc, pc):
 
 async def main(argv):
     udp = UDPServer()
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     udp.run("0.0.0.0", 3610, loop=loop)
     server = api(udp)
     server._debug_flag = True

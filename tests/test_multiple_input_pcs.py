@@ -16,10 +16,10 @@ class MockECHONETAPIClient:
                     0x02: {
                         0xA5: {
                             0x01: {
-                                0xD0: b'\x00',  # System interconnected
-                                0xE0: b'\x50',  # 2 bytes = 0x0050 = 80
-                                0xE3: b'\x28',  # 2 bytes = 0x0028 = 40
-                                0xE7: b'\x50',  # 2 bytes = 0x0050 = 80
+                                0xD0: b"\x00",  # System interconnected
+                                0xE0: b"\x50",  # 2 bytes = 0x0050 = 80
+                                0xE3: b"\x28",  # 2 bytes = 0x0028 = 40
+                                0xE7: b"\x50",  # 2 bytes = 0x0050 = 80
                                 0x9F: [0xD0, 0xE0, 0xE3, 0xE7],  # GETMAP
                                 0x9E: [0xD0, 0xE0, 0xE3, 0xE7],  # SETMAP
                             }
@@ -39,9 +39,9 @@ class TestMultipleInputPCS(unittest.IsolatedAsyncioTestCase):
         pcs = MultipleInputPCS("192.168.1.240", api_connector)
 
         status = await pcs.getMessage(0xD0)
-        self.assertEqual(status, b'\x00')
+        self.assertEqual(status, b"\x00")
         status = await pcs.update(0xD0)
-        expected = 'System interconnected (reverse power flow acceptable)'
+        expected = "System interconnected (reverse power flow acceptable)"
         self.assertEqual(status, expected)
 
     async def test_getMeasuredCumulativeEnergyNormal(self):
@@ -49,7 +49,7 @@ class TestMultipleInputPCS(unittest.IsolatedAsyncioTestCase):
         pcs = MultipleInputPCS("192.168.1.240", api_connector)
 
         energy = await pcs.getMessage(0xE0)
-        self.assertEqual(energy, b'\x50')
+        self.assertEqual(energy, b"\x50")
         energy = await pcs.update(0xE0)
         self.assertEqual(energy, 80)
 
@@ -58,7 +58,7 @@ class TestMultipleInputPCS(unittest.IsolatedAsyncioTestCase):
         pcs = MultipleInputPCS("192.168.1.240", api_connector)
 
         energy = await pcs.getMessage(0xE3)
-        self.assertEqual(energy, b'\x28')
+        self.assertEqual(energy, b"\x28")
         energy = await pcs.update(0xE3)
         self.assertEqual(energy, 40)
 
@@ -67,10 +67,10 @@ class TestMultipleInputPCS(unittest.IsolatedAsyncioTestCase):
         pcs = MultipleInputPCS("192.168.1.240", api_connector)
 
         electricity = await pcs.getMessage(0xE7)
-        self.assertEqual(electricity, b'\x50')
+        self.assertEqual(electricity, b"\x50")
         electricity = await pcs.update(0xE7)
         self.assertEqual(electricity, 80)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

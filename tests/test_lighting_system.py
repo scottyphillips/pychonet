@@ -1,12 +1,12 @@
 """Test lighting devices with ACTUAL EOJ codes from pychonet."""
+
 import unittest
-from unittest.mock import AsyncMock, patch
 from pychonet import LightingSystem, GeneralLighting, SingleFunctionLighting
 
 
 class MockLightingAPI:
     """Mock API for lighting device tests."""
-    
+
     def __init__(self):
         self._state = {
             "192.168.1.200": {
@@ -36,7 +36,7 @@ class MockLightingAPI:
                 }
             }
         }
-    
+
     async def get(self, host, eojgc, eojcc, instance=0x1):
         if host in self._state:
             instances = self._state[host]["instances"]
@@ -47,11 +47,11 @@ class MockLightingAPI:
 
 class TestLightingSystem(unittest.TestCase):
     """Test LightingSystem class."""
-    
+
     def setUp(self):
         self.mock_api = MockLightingAPI()
         self.lighting = LightingSystem("192.168.1.200", api_connector=self.mock_api)
-    
+
     def test_init(self):
         """Test initialization with ACTUAL EOJ codes."""
         # ✅ CORRECT: Housing/facility group (0x02)
@@ -62,11 +62,11 @@ class TestLightingSystem(unittest.TestCase):
 
 class TestGeneralLighting(unittest.TestCase):
     """Test GeneralLighting class."""
-    
+
     def setUp(self):
         self.mock_api = MockLightingAPI()
         self.general = GeneralLighting("192.168.1.200", api_connector=self.mock_api)
-    
+
     def test_init(self):
         """Test initialization with ACTUAL EOJ codes."""
         # ✅ CORRECT: Housing/facility group (0x02)
@@ -77,11 +77,13 @@ class TestGeneralLighting(unittest.TestCase):
 
 class TestSingleFunctionLighting(unittest.TestCase):
     """Test SingleFunctionLighting class."""
-    
+
     def setUp(self):
         self.mock_api = MockLightingAPI()
-        self.single = SingleFunctionLighting("192.168.1.200", api_connector=self.mock_api)
-    
+        self.single = SingleFunctionLighting(
+            "192.168.1.200", api_connector=self.mock_api
+        )
+
     def test_init(self):
         """Test initialization with ACTUAL EOJ codes."""
         # ✅ CORRECT: Housing/facility group (0x02)
@@ -90,5 +92,5 @@ class TestSingleFunctionLighting(unittest.TestCase):
         self.assertEqual(self.single._eojcc, 0x91)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

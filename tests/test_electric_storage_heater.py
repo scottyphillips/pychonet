@@ -14,11 +14,11 @@ class MockECHONETAPIClient:
                     0x01: {
                         0x55: {
                             0x01: {
-                                0xB3: b'\x32',  # Temperature setting: 50 (0x32 = 50)
+                                0xB3: b"\x32",  # Temperature setting: 50 (0x32 = 50)
                                 0xB8: bytes.fromhex("04b0003c0014003c"),
                                 0xBB: bytes.fromhex("fb"),
                                 0xBE: bytes.fromhex("f6"),
-                                0xA0: b'\x41',  # Air flow rate setting (0x41 = 65)
+                                0xA0: b"\x41",  # Air flow rate setting (0x41 = 65)
                                 0xA1: bytes.fromhex("32"),
                                 0xC0: bytes.fromhex("30"),
                                 0xC1: bytes.fromhex("0030"),
@@ -54,7 +54,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
         temp = await heater.getTemperatureSetting()
-        self.assertEqual(temp, b'\x32')
+        self.assertEqual(temp, b"\x32")
 
         temp = await heater.update(0xB3)
         self.assertEqual(temp, 50)
@@ -67,7 +67,15 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(power, bytes.fromhex("04b0003c0014003c"))
 
         power = await heater.update(0xB8)
-        self.assertEqual(power, {"heat_storage": 1200, "control": 60, "weak_airflow": 20, "strong_airflow": 60})
+        self.assertEqual(
+            power,
+            {
+                "heat_storage": 1200,
+                "control": 60,
+                "weak_airflow": 20,
+                "strong_airflow": 60,
+            },
+        )
 
     async def test_getMeasuredIndoorTemperature(self):
         api_connector = MockECHONETAPIClient()
@@ -94,7 +102,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
         setting = await heater.getAirFlowRateSetting()
-        self.assertEqual(setting, b'\x41')
+        self.assertEqual(setting, b"\x41")
 
         setting = await heater.update(0xA0)
         self.assertEqual(setting, 65)
@@ -103,7 +111,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setAirFlowRateSetting('off')
+        result = await heater.setAirFlowRateSetting("off")
         self.assertIsNone(result)
 
     async def test_getFanOperationStatus(self):
@@ -120,7 +128,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanOperationStatus('off')
+        result = await heater.setFanOperationStatus("off")
         self.assertIsNone(result)
 
     async def test_getHeatStorageOperationStatus(self):
@@ -137,7 +145,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setHeatStorageOperationStatus('off')
+        result = await heater.setHeatStorageOperationStatus("off")
         self.assertIsNone(result)
 
     async def test_getHeatStorageTemperatureSetting(self):
@@ -181,7 +189,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setDaytimeHeatStorageSetting('enabled')
+        result = await heater.setDaytimeHeatStorageSetting("enabled")
         self.assertIsNone(result)
 
     async def test_getDaytimeHeatStorageAbility(self):
@@ -225,7 +233,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setMidnightPowerStartTimeSetting('01:00')
+        result = await heater.setMidnightPowerStartTimeSetting("01:00")
         self.assertIsNone(result)
 
     async def test_getRadiationMethod(self):
@@ -242,7 +250,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setRadiationMethod('Radiant heat method')
+        result = await heater.setRadiationMethod("Radiant heat method")
         self.assertIsNone(result)
 
     async def test_getChildLockSetting(self):
@@ -259,7 +267,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setChildLockSetting('enabled')
+        result = await heater.setChildLockSetting("enabled")
         self.assertIsNone(result)
 
     async def test_getFanTimer1Setting(self):
@@ -276,7 +284,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanTimer1Setting('45:00')
+        result = await heater.setFanTimer1Setting("45:00")
         self.assertIsNone(result)
 
     async def test_getFanTimer1ONTimeSetting(self):
@@ -293,7 +301,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanTimer1ONTimeSetting('01:00')
+        result = await heater.setFanTimer1ONTimeSetting("01:00")
         self.assertIsNone(result)
 
     async def test_getFanTimer1OFFTimeSetting(self):
@@ -310,7 +318,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanTimer1OFFTimeSetting('02:00')
+        result = await heater.setFanTimer1OFFTimeSetting("02:00")
         self.assertIsNone(result)
 
     async def test_getFanTimer2Setting(self):
@@ -327,7 +335,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanTimer2Setting('45:00')
+        result = await heater.setFanTimer2Setting("45:00")
         self.assertIsNone(result)
 
     async def test_getFanTimer2ONTimeSetting(self):
@@ -344,7 +352,7 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanTimer2ONTimeSetting('01:00')
+        result = await heater.setFanTimer2ONTimeSetting("01:00")
         self.assertIsNone(result)
 
     async def test_getFanTimer2OFFTimeSetting(self):
@@ -361,9 +369,9 @@ class TestElectricStorageHeater(unittest.IsolatedAsyncioTestCase):
         api_connector = MockECHONETAPIClient()
         heater = ElectricStorageHeater("192.168.1.250", api_connector)
 
-        result = await heater.setFanTimer2OFFTimeSetting('02:00')
+        result = await heater.setFanTimer2OFFTimeSetting("02:00")
         self.assertIsNone(result)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

@@ -12,7 +12,7 @@ async def main():
 
     print(f"pychonet version is {VERSION}")
     udp = UDPServer()
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     udp.run("0.0.0.0", 3610, loop=loop)
     server = api(server=udp)
     # Enable debug logging to see all messages

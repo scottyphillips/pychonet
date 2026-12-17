@@ -1,5 +1,5 @@
 # DiffPressureSensor class for Echonet Lite protocol implementation in Python.
-# This class represents a differential pressure sensor device that can be controlled and monitored using the Echonet Lite protocol. 
+# This class represents a differential pressure sensor device that can be controlled and monitored using the Echonet Lite protocol.
 # It provides methods to get and set the operation status and to get the measured value of differential pressure.
 
 # Author: Scotty
@@ -7,6 +7,7 @@
 
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import _int, DICT_30_ON_OFF
+
 
 class DiffPressureSensor(EchonetInstance):
     EPC_FUNCTIONS = {
@@ -30,4 +31,3 @@ class DiffPressureSensor(EchonetInstance):
 
     async def getDifferentialPressure(self):
         return await self.getMessage(0xE0)
-

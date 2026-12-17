@@ -23,18 +23,24 @@ def call_epc_function(
     edt: Any,
 ) -> Any:
     """Call an EPC function with the given EDT data.
-    
+
     Args:
         epc_function: The EPC function to call (can be a function or list)
         edt: The EDT data to pass to the function
-        
+
     Returns:
         The result of calling the function
     """
     if isinstance(epc_function, list):
-        function, *arguments = epc_function
-        return function(edt, *arguments)
-    return epc_function(edt)
+        # Pass every list element after the decoder function as a positional
+        # argument so 1-, 2- and 3-element entries are all handled:
+        #   [func]             -> func(edt)
+        #   [func, values]     -> func(edt, values)
+        #   [func, values, fb] -> func(edt, values, fb)
+        data = epc_function[0](edt, *epc_function[1:])
+    else:
+        data = epc_function(edt)
+    return data
 
 
 """
@@ -173,7 +179,13 @@ class EchonetInstance:
 
     """
 
-    async def update(
+    # noqa rationale: the five-branch EPC resolution chain (super
+    # functions / super raw hex / class functions / class raw hex /
+    # missing) is deliberately one flat lookup. Splitting it into a
+    # resolver adds indirection without clarity; 18 is under the repo's
+    # own max-complexity of 25. Every getter in all 66 device classes
+    # flows through here — refactor risk outweighs the gain.
+    async def update(  # noqa: C901
         self,
         attributes: Optional[Union[int, List[int]]] = None,
         no_request: bool = False,
@@ -441,14 +453,17 @@ class EchonetInstance:
                      Stored as instance attribute for retrieval by callers.
         """
         # Override at instance level to avoid polluting the class definition
-        if not hasattr(self, '_instance_epc_functions'):
+        if not hasattr(self, "_instance_epc_functions"):
             self._instance_epc_functions: Dict[int, Any] = {}
         self._instance_epc_functions[epc] = func
         # Merge into EPC_FUNCTIONS — instance dict shadows class dict
-        self.EPC_FUNCTIONS = {**self.__class__.EPC_FUNCTIONS, **self._instance_epc_functions}
+        self.EPC_FUNCTIONS = {
+            **self.__class__.EPC_FUNCTIONS,
+            **self._instance_epc_functions,
+        }
 
         if op_code is not None:
-            if not hasattr(self, '_instance_op_codes'):
+            if not hasattr(self, "_instance_op_codes"):
                 self._instance_op_codes: Dict[int, Any] = {}
             self._instance_op_codes[epc] = op_code
 

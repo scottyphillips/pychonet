@@ -15,18 +15,36 @@ class MockECHONETAPIClient:
                     0x03: {  # Group code for Rice Cooker
                         0xBB: {  # Class code for Rice Cooker
                             0x01: {
-                                0x80: b'\x31',  # Operation status: OFF (DICT_30_ON_OFF[0x31] = "off")
-                                0xB0: b'\x41',  # Cover open
-                                0xB1: b'\x43',  # Rice cooking in progress
-                                0xB2: b'\x41',  # Control setting: Start/Restart
-                                0xE1: b'\x42',  # Warmer setting: Off (DICT_41_ON_OFF[0x42] = "off")
-                                0xE5: b'\x41',  # Inner pot removed
-                                0xE6: b'\x42',  # Cover installed
-                                0x90: b'\x42',  # Reservation setting: Off (DICT_41_ON_OFF[0x42] = "off")
-                                0x91: b'\x00\x00',  # Reservation time: 0:00 (hh:mm format)
-                                0x92: b'\x00\x00',  # Reservation relative time: 0:00 (hh:mm format)
-                                0x9F: [0x80, 0xB0, 0xB1, 0xB2, 0xE1, 0xE5, 0xE6, 0x90],  # GETMAP
-                                0x9E: [0x80, 0xB0, 0xB1, 0xB2, 0xE1, 0xE5, 0xE6, 0x90],  # SETMAP
+                                0x80: b"\x31",  # Operation status: OFF (DICT_30_ON_OFF[0x31] = "off")
+                                0xB0: b"\x41",  # Cover open
+                                0xB1: b"\x43",  # Rice cooking in progress
+                                0xB2: b"\x41",  # Control setting: Start/Restart
+                                0xE1: b"\x42",  # Warmer setting: Off (DICT_41_ON_OFF[0x42] = "off")
+                                0xE5: b"\x41",  # Inner pot removed
+                                0xE6: b"\x42",  # Cover installed
+                                0x90: b"\x42",  # Reservation setting: Off (DICT_41_ON_OFF[0x42] = "off")
+                                0x91: b"\x00\x00",  # Reservation time: 0:00 (hh:mm format)
+                                0x92: b"\x00\x00",  # Reservation relative time: 0:00 (hh:mm format)
+                                0x9F: [
+                                    0x80,
+                                    0xB0,
+                                    0xB1,
+                                    0xB2,
+                                    0xE1,
+                                    0xE5,
+                                    0xE6,
+                                    0x90,
+                                ],  # GETMAP
+                                0x9E: [
+                                    0x80,
+                                    0xB0,
+                                    0xB1,
+                                    0xB2,
+                                    0xE1,
+                                    0xE5,
+                                    0xE6,
+                                    0x90,
+                                ],  # SETMAP
                             }
                         }
                     }
@@ -45,17 +63,17 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         status = await rc.getOperationStatus()
-        self.assertEqual(status, b'\x31')  # OFF (DICT_30_ON_OFF[0x31] = "off")
+        self.assertEqual(status, b"\x31")  # OFF (DICT_30_ON_OFF[0x31] = "off")
 
         status = await rc.update(0x80)
-        expected = 'off'  # DICT_30_ON_OFF[0x31] = "off"
+        expected = "off"  # DICT_30_ON_OFF[0x31] = "off"
         self.assertEqual(status, expected)
 
     async def test_setOperationStatus(self):
         api_connector = MockECHONETAPIClient()
         rc = RiceCooker("192.168.1.100", api_connector)
 
-        result = await rc.setOperationStatus('on')
+        result = await rc.setOperationStatus("on")
         self.assertTrue(result)
 
     async def test_getCoverStatus(self):
@@ -63,9 +81,9 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         cover_status = await rc.getCoverStatus()
-        self.assertEqual(cover_status, b'\x41')
+        self.assertEqual(cover_status, b"\x41")
         status = await rc.update(0xB0)
-        expected = 'open'
+        expected = "open"
         self.assertEqual(status, expected)
 
     async def test_getRiceCookingStatus(self):
@@ -73,9 +91,9 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         cooking_status = await rc.getRiceCookingStatus()
-        self.assertEqual(cooking_status, b'\x43')
+        self.assertEqual(cooking_status, b"\x43")
         status = await rc.update(0xB1)
-        expected = 'Rice cooking in progress'
+        expected = "Rice cooking in progress"
         self.assertEqual(status, expected)
 
     async def test_getRiceCookingControlSetting(self):
@@ -83,16 +101,16 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         control_setting = await rc.getRiceCookingControlSetting()
-        self.assertEqual(control_setting, b'\x41')  # Start/Restart
+        self.assertEqual(control_setting, b"\x41")  # Start/Restart
         status = await rc.update(0xB2)
-        expected = 'Start/Restart'  # DICT_41_ON_OFF[0x41] = 'Start/Restart'
+        expected = "Start/Restart"  # DICT_41_ON_OFF[0x41] = 'Start/Restart'
         self.assertEqual(status, expected)
 
     async def test_setRiceCookingControlSetting(self):
         api_connector = MockECHONETAPIClient()
         rc = RiceCooker("192.168.1.100", api_connector)
 
-        result = await rc.setRiceCookingControlSetting('pause')
+        result = await rc.setRiceCookingControlSetting("pause")
         self.assertTrue(result)
 
     async def test_getWarmerSetting(self):
@@ -100,16 +118,16 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         warmer_setting = await rc.getWarmerSetting()
-        self.assertEqual(warmer_setting, b'\x42')  # Off (DICT_41_ON_OFF[0x42] = "off")
+        self.assertEqual(warmer_setting, b"\x42")  # Off (DICT_41_ON_OFF[0x42] = "off")
         status = await rc.update(0xE1)
-        expected = 'off'  # DICT_41_ON_OFF[0x42] = "off"
+        expected = "off"  # DICT_41_ON_OFF[0x42] = "off"
         self.assertEqual(status, expected)
 
     async def test_setWarmerSetting(self):
         api_connector = MockECHONETAPIClient()
         rc = RiceCooker("192.168.1.100", api_connector)
 
-        result = await rc.setWarmerSetting('on')
+        result = await rc.setWarmerSetting("on")
         self.assertTrue(result)
 
     async def test_getInnerPotRemovalStatus(self):
@@ -117,9 +135,9 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         inner_pot_status = await rc.getInnerPotRemovalStatus()
-        self.assertEqual(inner_pot_status, b'\x41')
+        self.assertEqual(inner_pot_status, b"\x41")
         status = await rc.update(0xE5)
-        expected = 'Removed'
+        expected = "Removed"
         self.assertEqual(status, expected)
 
     async def test_getCoverRemovalStatus(self):
@@ -127,9 +145,9 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         cover_removal_status = await rc.getCoverRemovalStatus()
-        self.assertEqual(cover_removal_status, b'\x42')
+        self.assertEqual(cover_removal_status, b"\x42")
         status = await rc.update(0xE6)
-        expected = 'Installed'
+        expected = "Installed"
         self.assertEqual(status, expected)
 
     async def test_getRiceCookingReservationSetting(self):
@@ -137,16 +155,18 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         rc = RiceCooker("192.168.1.100", api_connector)
 
         reservation_setting = await rc.getRiceCookingReservationSetting()
-        self.assertEqual(reservation_setting, b'\x42')  # Off (DICT_41_ON_OFF[0x42] = "off")
+        self.assertEqual(
+            reservation_setting, b"\x42"
+        )  # Off (DICT_41_ON_OFF[0x42] = "off")
         status = await rc.update(0x90)
-        expected = 'off'  # DICT_41_ON_OFF[0x42] = "off"
+        expected = "off"  # DICT_41_ON_OFF[0x42] = "off"
         self.assertEqual(status, expected)
 
     async def test_setRiceCookingReservationSetting(self):
         api_connector = MockECHONETAPIClient()
         rc = RiceCooker("192.168.1.100", api_connector)
 
-        result = await rc.setRiceCookingReservationSetting('on')
+        result = await rc.setRiceCookingReservationSetting("on")
         self.assertTrue(result)
 
     async def test_getRiceCookingReservationSettingTime(self):
@@ -155,10 +175,10 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
 
         reservation_time = await rc.getRiceCookingReservationSettingTime()
         # _hh_mm() returns "0:00" for b'\x00\x00' (hh={int(edt[0])}, mm=st(int(edt[1])).zfill(2))
-        self.assertEqual(reservation_time, b'\x00\x00')  # 0:00 hours:minutes
+        self.assertEqual(reservation_time, b"\x00\x00")  # 0:00 hours:minutes
 
         status = await rc.update(0x91)
-        expected = '0:00'  # _hh_mm() format: f"{hh}:{mm}"
+        expected = "0:00"  # _hh_mm() format: f"{hh}:{mm}"
         self.assertEqual(status, expected)
 
     async def test_setRiceCookingReservationSettingTime(self):
@@ -174,10 +194,10 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
 
         relative_time = await rc.getRiceCookingReservationSettingRelativeTime()
         # _hh_mm() returns "0:00" for b'\x00\x00' (hh={int(edt[0])}, mm=st(int(edt[1])).zfill(2))
-        self.assertEqual(relative_time, b'\x00\x00')  # 0:00 hours:minutes
+        self.assertEqual(relative_time, b"\x00\x00")  # 0:00 hours:minutes
 
         status = await rc.update(0x92)
-        expected = '0:00'  # _hh_mm() format: f"{hh}:{mm}"
+        expected = "0:00"  # _hh_mm() format: f"{hh}:{mm}"
         self.assertEqual(status, expected)
 
     async def test_setRiceCookingReservationSettingRelativeTime(self):
@@ -188,5 +208,5 @@ class TestRiceCooker(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

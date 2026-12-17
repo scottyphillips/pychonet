@@ -24,7 +24,6 @@
 # +-----------------------------------------+------+------------------------------------------------+-----------+------+---------+-------+---------+
 
 
-
 from deprecated import deprecated
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import (
@@ -85,7 +84,6 @@ AIRFLOW_VERT = {
     "lower-central": 0x45,
     "lower": 0x42,
 }
-
 
 
 AUTO_DIRECTION = {"auto": 0x41, "non-auto": 0x42, "auto-vert": 0x43, "auto-horiz": 0x44}

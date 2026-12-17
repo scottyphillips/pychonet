@@ -1,4 +1,4 @@
-from pychonet.version import __version__ as VERSION
+from pychonet.version import __version__ as VERSION  # noqa: F401 (re-exported)
 
 # Echonetlite message format:
 #
