@@ -1,8 +1,9 @@
 # Proposal 004: Residual items from the Release R rev.4 / MRA 1.4.0 update (#99)
 
-> **Status:** Proposed — deferred follow-ups from PR #99 (merged 2026-12-17 as 95e008c).
-> R1 and R3 are concretely specced and independently approvable; R2 needs a design
-> decision first; R4–R5 are record-level.
+> **Status:** Partially implemented — R1 (dead-helper removal) and R5 (MRA version
+> notes) merged as 097bb41 via PR #100 (2026-12-18). R2 needs a design decision
+> first; R3 rides with the next release cut; R4 is recorded as a known limitation.
+> Deferred follow-ups from PR #99 (merged 2026-12-17 as 95e008c).
 > **Created:** 2026-12-17 · **Source:** the #99 review thread (maintainer + author
 > leonunix) and post-merge verification on master (548 tests green, CI 3.11–3.14).
 
