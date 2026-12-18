@@ -1,5 +1,3 @@
-from deprecated import deprecated
-
 from pychonet.EchonetInstance import EchonetInstance
 from pychonet.lib.epc_functions import (
     DICT_30_ON_OFF,
@@ -25,6 +23,9 @@ def _stored_heat_temperature(edt):
     if len(edt) != 2:
         return None
     value = _signed_int(edt)
+    # Appendix Release R rev.4 gives the lower limit as 0xFF38 (-200) in the
+    # property table and the change log, but 0xFF37 in the description of
+    # 0xC2. The table value is used here.
     return value if -200 <= value <= 1000 else None
 
 
@@ -38,101 +39,6 @@ def _rated_power(edt):
             ("heat_storage", "control", "weak_airflow", "strong_airflow"), powers
         )
     }
-
-
-# Static methods for ElectricStorageHeater
-@deprecated(reason="Scheduled for removal.")
-def _0155B3(payload):
-    return _int(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155B8(payload):
-    return _int(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155BB(payload):
-    return _air_temperature(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155BE(payload):
-    return _air_temperature(payload)
-
-
-def _0155A0(payload):
-    return _int(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155A1(payload):
-    return _int(payload, FAN_OPERATION)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C0(payload):
-    return _int(payload, DICT_30_ON_OFF)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C1(payload):
-    return _int(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C2(payload):
-    return _stored_heat_temperature(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C3(payload):
-    return _int(payload, DICT_30_ON_OFF)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C4(payload):
-    return _int(payload, HEAT_STORAGE_ABILITY)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C5(payload):
-    return _int(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C6(payload):
-    return _hh_mm(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C7(payload):
-    return _int(payload, RADIATION_METHOD)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155C8(payload):
-    return _int(payload, CHILD_LOCK)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155D0(payload):
-    return _int(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155D1(payload):
-    return _hh_mm(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155D2(payload):
-    return _hh_mm(payload)
-
-
-@deprecated(reason="Scheduled for removal.")
-def _0155D3(payload):
-    return _int(payload)
 
 
 class ElectricStorageHeater(EchonetInstance):

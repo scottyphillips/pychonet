@@ -3,10 +3,12 @@
 **This directory is intentional. Do not delete it.**
 
 It contains a vendored copy of the ECHONET Consortium's [Machine Readable
-Appendix (MRA)](https://echonet.jp/spec_mra_rq/) Release R data (V1.3.0,
-dated 2024-07-26).
+Appendix (MRA)](https://echonet.jp/spec_mra_rr3/) data Version 1.4.0
+(`MRA_v1.4.0.zip`, Release R rev.3). The JSON content of all 94 files matches
+that archive; only the formatting differs. The archive's own `metaData.json`
+reports `dataVersion` 1.3.2, dated 2026-06-12, and is kept as supplied.
 
-(C) 2021-2024 Kanagawa Institute of Technology, ECHONET Consortium
+(C) 2021-2026 Kanagawa Institute of Technology, ECHONET Consortium
 
 ## Purpose
 
@@ -23,8 +25,13 @@ development tools**, not for runtime use:
 
 ## Important notes
 
-- **Nothing imports this data at runtime.** No Python module references
-  `mraData`; it exists purely as documentation/reference.
+- **Nothing imports this data at runtime.** No module in the installed
+  package reads `mraData`. Two development tools read it from a checkout:
+  `bin/generate_epc_mra.py` copies the EPC names that `EPC_CODE` lacks into
+  `pychonet/lib/epc_mra.py`, and `tests/test_latest_specification.py` checks
+  that `EPC_CODE` names every EPC in `devices/`.
+- The MRA names the illuminance sensor's file `devices/0x00D0.json`; its
+  class code in the Appendix is `0x000D`.
 - **It is intentionally excluded from the PyPI distribution.** Only
   `pychonet` and `pychonet.lib` are listed in `[tool.setuptools] packages`
   in `pyproject.toml`, and `MANIFEST.in` does not include this directory,

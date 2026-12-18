@@ -118,3 +118,9 @@ v2.8.3, 17 Dec 2026 -- Fix call_epc_function() dispatch: one-element EPC entries
                      -- Added GitHub Actions CI: lint + unit tests on every push; tagged
                      -- releases publish to PyPI via Trusted Publishing (OIDC)
                      -- Package version now sourced dynamically from pychonet/version.py
+
+Unreleased (December 2026)
+                     -- Removed the unused @deprecated _0155xx decoder helpers from
+                     --   ElectricStorageHeater (proposal 004 R1)
+                     -- Corrected the mraData README: the vendored data is MRA 1.4.0
+                     --   (Release R rev.3, dataVersion 1.3.2) (proposal 004 R5)
