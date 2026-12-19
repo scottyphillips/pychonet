@@ -1685,7 +1685,7 @@ EPC_SUPER = {
     0x82: "Standard version information",
     0x83: "Identification number",
     0x84: "Measured instantaneous power consumption",
-    0x85: "Measured cumulative power consumption",
+    0x85: "Measured cumulative electric energy consumption",
     0x86: "Manufacturers fault code",
     0x87: "Current limit setting",
     0x88: "Fault status",
